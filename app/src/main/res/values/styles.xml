@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="baize_deep">#0A2C20</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/baize_deep</item>
+        <item name="android:statusBarColor">@color/baize_deep</item>
+        <item name="android:navigationBarColor">@color/baize_deep</item>
+        <item name="android:colorPrimary">@color/baize_deep</item>
+        <item name="android:colorAccent">#4FA3D9</item>
+    </style>
+</resources>

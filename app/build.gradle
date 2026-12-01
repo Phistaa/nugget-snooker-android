@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'hr.nugget.snooker'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'hr.nugget.snooker'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KEYSTORE_FILE') ?: 'release.jks')
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: 'nuggetsnooker'
+            keyAlias System.getenv('KEY_ALIAS') ?: 'nugget'
+            keyPassword System.getenv('KEY_PASSWORD') ?: 'nuggetsnooker'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

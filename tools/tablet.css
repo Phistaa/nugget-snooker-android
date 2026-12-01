@@ -1,0 +1,13 @@
+/* Android app: larger screens (Samsung tablets). Phone layout is unchanged. */
+@media (min-width:700px) and (min-height:600px){
+  html{font-size:18px}
+  .wrap{max-width:680px}
+}
+/* Tablet landscape: scoreboard on the left, points pad on the right. */
+@media (min-width:1000px) and (orientation:landscape){
+  .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:28px;row-gap:16px;align-items:start}
+  .wrap>*{grid-column:1/-1}
+  .wrap>.tables,.wrap>.names,.wrap>.players,.wrap>.lead,.wrap>.table,.wrap>#needs{grid-column:1}
+  .wrap>section.pad[data-ta="addPoints"]{grid-column:2;grid-row:auto/span 6}
+  .bg .club{width:min(70vw,820px)}
+}
