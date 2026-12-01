@@ -15,7 +15,7 @@ browser version do not move into the app.
 
 ## Install on a Samsung phone or tablet
 
-1. Get `NuggetSnooker.apk` onto the device (Quick Share, USB cable, Google Drive or a download link).
+1. On the Samsung device, sign in to GitHub in Chrome and open https://github.com/Phistaa/nugget-snooker-android/releases/tag/latest, then tap `NuggetSnooker.apk` to download it. (Or copy the APK over with Quick Share, a USB cable or Google Drive.)
 2. Open **My Files** → **Downloads** (or wherever it landed) and tap `NuggetSnooker.apk`.
 3. If asked, allow **Install unknown apps** for the app you opened it from (My Files or Chrome), then go back and tap **Install**.
 4. If Samsung says the install is blocked by **Auto Blocker**: Settings → Security and privacy → Auto Blocker → turn it off, install, then turn it back on.
@@ -31,7 +31,7 @@ python3 tools/prepare_assets.py ../standalone/index.html   # copies the web app 
 ```
 Then build with either:
 - **Android Studio**: open this folder, Build → Generate App Bundles or APKs → Build APK(s), choose `release`.
-- **GitHub**: push this folder to a private repository; the workflow in `.github/workflows/build-apk.yml` builds `NuggetSnooker.apk` and attaches it to the run.
+- **GitHub** (set up in Phistaa/nugget-snooker-android): every push to `main` builds `NuggetSnooker.apk` and publishes it as the `latest` release.
 - **Command line** with the Android SDK installed: `gradle :app:assembleRelease` → `app/build/outputs/apk/release/app-release.apk`.
 
 Files:
