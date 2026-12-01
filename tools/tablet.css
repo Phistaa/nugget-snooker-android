@@ -11,3 +11,6 @@
   .wrap>section.pad[data-ta="addPoints"]{grid-column:2;grid-row:auto/span 6}
   .bg .club{width:min(70vw,820px)}
 }
+/* Big tablets: tools/tablet.js sets --z from the screen size. */
+.wrap,.voice{zoom:var(--z,1)}
+.voice{max-width:calc((100vw - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / var(--z,1))}

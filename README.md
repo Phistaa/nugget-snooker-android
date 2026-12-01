@@ -7,7 +7,7 @@ What the app adds over the web page:
 - Works fully offline (fonts are bundled, no internet needed).
 - Its own icon on the home screen, opens full screen, screen stays on during a match.
 - Voice input uses Android's speech recognition (asks for the microphone the first time 🎤 is tapped).
-- Tablets: larger text; in landscape the scoreboard is on the left and the points pad on the right.
+- Tablets: the layout scales to the screen size (up to Galaxy Tab Ultra); in landscape the scoreboard is on the left and the points pad on the right.
 - Samsung's system font size setting does not distort the layout.
 
 Scores are stored on each device, like the web version. Scores already typed into the
@@ -37,4 +37,4 @@ Then build with either:
 Files:
 - `app/src/main/java/hr/nugget/snooker/MainActivity.java` – WebView host and the speech bridge.
 - `tools/speech-shim.js` – makes the page's Web Speech code talk to Android's recognizer.
-- `tools/tablet.css` – the tablet layout additions.
+- `tools/tablet.css`, `tools/tablet.js` – the tablet layout and screen-size scaling.
