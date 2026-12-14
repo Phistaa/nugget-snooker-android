@@ -117,6 +117,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
 .b7{--l:#9a9a9a;--c:#1c1c1c;--d:#000}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row .btn{flex:1}
+@keyframes nudge{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#foulBox.nudge{animation:nudge .45s;border-color:#ffd166}
 .confirm{background:var(--baize);border:2px solid var(--chalk);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .confirm p{margin:0}
 .log h2{font-family:var(--display);font-weight:600;font-size:1.1rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;color:var(--muted)}
@@ -789,6 +791,7 @@ function logIt(src,text,heard,miss,balls){
 /* ---- Break: tapped balls build one break until it is ended ---- */
 const sumSteps=b=>b.steps.reduce((a,x)=>a+x.v,0);
 function tapBall(v){
+  if(waitChoice())return;
   v=Number(v);st.pend=null;
   if(st.rsb&&v===7){const w=st.active;if(st.brk&&st.brk.p!==w)commitBreak();if(!st.brk)st.brk={p:w,steps:[]};st.scores[w]+=7;st.brk.steps.push({v:7,prev:st.pos});logIt(tx('srcRsb'),tx('rsbWin',st.names[w]));endFrame(w);return;}
   if(st.brk&&st.brk.p!==st.active) commitBreak();
@@ -816,7 +819,9 @@ function fStats(entries,brk){
   return r;
 }
 function missRun(){let n=0,who=null;for(let i=st.entries.length-1;i>=0;i--){const e=st.entries[i];if(!(e.foul&&e.fm))break;const o=1-e.p;if(who===null)who=o;if(o!==who)break;n++;}if(st.brk&&st.brk.steps.length)n=0;return {n,who};}
+function waitChoice(){if(!(st.pend&&st.pend.fm))return false;const b=$('foulBox');b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');try{b.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}return true;}
 function endBreakAs(kind){
+  if(waitChoice())return;
   const p=st.brk?st.brk.p:st.active;
   commitBreak();st.pend=null;
   st.entries.push({p,v:0,kind,prev:st.pos});
@@ -825,6 +830,7 @@ function endBreakAs(kind){
 }
 const fbVal=()=>st.pos<15?1:(st.pos<MAXPOS?COLS[st.pos-15]:0);
 function freeBall(){
+  if(waitChoice())return;
   const v=fbVal();if(!v)return;st.pend=null;
   if(st.brk&&st.brk.p!==st.active) commitBreak();
   if(!st.brk) st.brk={p:st.active,steps:[]};
@@ -850,6 +856,7 @@ function bestBreaks(){
 }
 const miniBalls=(el,balls)=>{el.innerHTML='';for(const v of balls){const m=document.createElement('span');m.className='mini b'+v;el.appendChild(m);}};
 function add(v,isBall,meta){
+  if(waitChoice())return;
   if(st.brk) commitBreak();st.pend=null;
   v=Math.round(Number(v));
   if(!v||v<1||v>200) return;
@@ -865,12 +872,13 @@ function add(v,isBall,meta){
 }
 /* Foul by `by`: opponent gets max(4, ball value), capped at 7; opponent goes to the table */
 function foul(v,by=st.active,meta){
+  if(waitChoice())return {to:1-by,v:0};
   if(st.brk) commitBreak();
   v=Math.min(7,Math.max(4,Math.round(Number(v))||4));
   const to=1-by,fm=!!st.fmArm;st.fmArm=false;
   st.scores[to]+=v;
   st.entries.push({p:to,v,prev:st.pos,foul:true,fm});
-  st.active=to;
+  if(!fm)st.active=to; /* after foul and miss the opponent chooses first; turn changes only on his choice */
   logIt(meta?.src||tx('srcFoulBtn'),`${tx('foulLog')}${st.names[by]} → ${st.names[to]} +${v}${fm?tx('fmTag'):''}`,meta?.heard,fm);
   if(st.rsb){logIt(tx('srcRsb'),tx('rsbWin',st.names[to]));endFrame(to);return {to,v};}
   st.pend={by,fm};
@@ -901,7 +909,7 @@ function start(seed){
   document.querySelectorAll('.ball').forEach(b=>b.onclick=()=>tapBall(b.dataset.v));
   $('endBreak').onclick=()=>endBreakAs('miss');
   $('fmBtn').onclick=()=>{st.fmArm=!st.fmArm;render();};
-  $('fbOpp').onclick=()=>{st.pend=null;render();};
+  $('fbOpp').onclick=()=>{const p=st.pend;if(p)st.active=1-p.by;st.pend=null;render();};
   $('fbAgain').onclick=()=>{const p=st.pend;if(!p)return;st.active=p.by;logIt(tx('srcFoulBtn'),tx('logAgain',st.names[1-p.by],st.names[p.by]));st.pend=null;render();};
   $('fbReplace').onclick=()=>{const p=st.pend;if(!p)return;st.active=p.by;logIt(tx('srcFoulBtn'),tx('logReplace',st.names[p.by]));st.pend=null;render();};
   $('miss3Yes').onclick=()=>{const r=missRun();st.m3=false;endFrame(r.who===null?1-st.active:1-r.who);};
