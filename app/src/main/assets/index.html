@@ -1083,6 +1083,12 @@ async function setupVoice(){
     const {cmds,rest}=parseAll(heardNow);
     const done=[];
     for(const c of cmds){
+      /* Foul and miss still open: a spoken score/foul/action for a named player answers the choice */
+      if(st.pend&&st.pend.fm&&!['undo','next','replace','again','opp','m3yes','m3no','stats','logs','closedlg','noname'].includes(c.kind)){
+        const who=c.kind==='foul'?c.by:(c.player!==undefined&&c.player!==null?c.player:c.p);
+        if(who===0||who===1){const k=who===st.pend.by?'fbAgain':'fbOpp';done.push($(k).textContent);$(k).click();}
+        else{done.push($('foulQ').textContent);continue;}
+      }
       if(c.kind==='undo'){$('undo').click();done.push(tx('vUndone'));}
       else if(c.kind==='next'){$('next').click();done.push(tx('vNext'));}
       else if(c.kind==='noname'){logIt(tx('srcVoice'),tx('vNoName'),heardNow,true);render();done.push(tx('vNoNameSay',st.names[0],st.names[1],c.v||16));}
