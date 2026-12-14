@@ -1,6 +1,4 @@
-<!doctype html>
-<html lang="hr">
-<head>
+<!doctype html><html><head>
 <script>/* Android app: Web Speech API on top of Android's own speech recognizer (WebView has none). */
 (function(){
   if(!window.AndroidSpeech)return;  // WebView may define a non-working SpeechRecognition; replace it
@@ -23,14 +21,38 @@
   };
   window.SpeechRecognition=window.webkitSpeechRecognition=SR;
 })();
+</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+/* Android app: larger screens (Samsung tablets). Phone layout is unchanged. */
+@media (min-width:700px) and (min-height:600px){
+  html{font-size:18px}
+  .wrap{max-width:680px}
+}
+/* Tablet landscape: scoreboard on the left, points pad on the right. */
+@media (min-width:1000px) and (orientation:landscape){
+  .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:28px;row-gap:16px;align-items:start}
+  .wrap>*{grid-column:1/-1}
+  .wrap>.tables,.wrap>.names,.wrap>.players,.wrap>.lead,.wrap>.table,.wrap>#needs{grid-column:1}
+  .wrap>section.pad[data-ta="addPoints"]{grid-column:2;grid-row:auto/span 6}
+  .bg .club{width:min(70vw,820px)}
+}
+/* Big tablets: tools/tablet.js sets --z from the screen size. */
+.wrap,.voice{zoom:var(--z,1)}
+.voice{max-width:calc((100vw - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / var(--z,1))}
+</style>
+<script>/* Android app: scale the whole layout up on big tablets (e.g. Galaxy Tab Ultra, ~2000 CSS px wide)
+   so the scoreboard fills the screen instead of sitting small in the middle. Phones stay at 1. */
+(function(){
+  function fit(){
+    var w=innerWidth,h=innerHeight,z;
+    if(w>=1000&&w>h) z=Math.min(w/1300,h/640);   // landscape: two columns, ~1240px design width
+    else z=Math.min(w/720,h/1100);               // portrait: one column, 680px design width
+    z=Math.max(1,Math.min(z,2));
+    document.documentElement.style.setProperty('--z',z.toFixed(3));
+  }
+  fit();addEventListener('resize',fit);
+})();
 </script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a2c20">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Nugget Semafor">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
 <title>Nugget Snooker Semafor</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts.css">
@@ -152,6 +174,12 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
 .ovtbl .ld{font-weight:700;color:#fff}
 .ovtbl td:nth-child(2){width:100%}
 .ovtbl td,.ovtbl th{padding-left:8px!important;padding-right:8px!important}
+.ovmore{display:flex;flex-direction:column;gap:10px}
+.ovmore h3{align-self:flex-start;background:rgba(10,40,28,.92);border-radius:8px;padding:4px 10px;margin:6px 0 0;color:var(--ivory)!important;font-family:var(--display);font-weight:600;font-size:1.1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ovmore .ovtbl tbody tr{cursor:default}
+.ovmore .ovtbl td:nth-child(2){width:auto}
+.ovmore .ovtbl td{white-space:nowrap}
+.ovmore .ovtbl td:first-child{width:100%}
 .ovtbl .st{color:var(--muted);font-size:.74rem;margin-top:2px}
 .names input::placeholder{color:var(--muted)}
 .names input{min-width:0;font:inherit;padding:8px 10px;border-radius:8px;border:2px solid var(--cushion);background:var(--baize-deep);color:var(--ivory)}
@@ -165,6 +193,12 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
 .needs.snook{background:var(--red)}
 .foulrow{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--cushion);padding-top:12px}
 .fouls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px}
+.fmbtn{width:100%;padding:10px}
+.fmbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.mstats td:first-child{width:100%;color:var(--muted)}
+.xrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.xrow .btn{padding:10px 6px;font-size:.85rem}
+.btn:disabled{opacity:.4;cursor:default}
 .btn.foul{background:transparent;color:var(--ivory);border:2px solid var(--red)}
 .btn.foul:active{background:var(--red)}
 .hb{font-size:.72rem;color:var(--muted);letter-spacing:.04em;min-height:1em}
@@ -186,41 +220,39 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
 .heard:empty{display:none}
 .heard.ok{color:var(--ivory)}
 @media (prefers-reduced-motion:reduce){.ball:active{transform:none}}
+/* ---- Mobile / tablet ---- */
+button,.ball,.btn,.step,.player{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.main,.col-l,.col-b{display:flex;flex-direction:column;gap:16px}
+.col-b:not(:has(> :not([hidden]))){display:none}
+.btn{min-height:48px}
+.fouls .btn{min-height:56px;font-size:1.05rem}
+.step{width:52px;height:52px}
+.openers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.openers .btn{min-height:56px}
+.dlg{width:min(760px,calc(100vw - 16px));max-height:calc(100dvh - 16px);padding:0;border:2px solid var(--cushion);border-radius:16px;background:#0c3222;color:var(--ivory);overflow:auto}
+.dlg::backdrop{background:rgba(0,0,0,.65)}
+.dlg-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#0c3222;border-bottom:1px solid var(--cushion);font-family:var(--display);font-size:1.3rem;text-transform:uppercase;letter-spacing:.05em}
+.dlg .log{padding:12px 16px}
+.dlg-x{min-height:44px;padding:8px 14px;font-family:var(--body);font-size:.9rem;text-transform:none;letter-spacing:0}
+.mini-bar{position:fixed;z-index:25;top:0;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 6px;background:rgba(8,36,24,.96);border-bottom:2px solid var(--wood);font-variant-numeric:tabular-nums;transform:translateY(-110%);transition:transform .2s}
+.mini-bar.show{transform:none}
+.mini-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.mini-bar #mbN1{text-align:left}#mbN0{text-align:right}
+.mini-bar b{font-family:var(--display);font-size:1.7rem}
+.mini-bar .mb-f{font-size:.8rem;color:var(--muted)}
+.mini-bar .on{color:var(--chalk)}
+@media (prefers-reduced-motion:reduce){.mini-bar{transition:none}}
+@media (min-width:880px){
+  .wrap{max-width:1180px}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"l pad" "b pad";gap:16px 20px;align-items:start}
+  .col-l{grid-area:l}.main>.pad{grid-area:pad}.col-b{grid-area:b}
+  .pts{font-size:5.6rem}
+  .pname{font-size:1.2rem}
+  .balls{gap:12px}
+  .openers{max-width:560px}
+}
 </style>
 
-<style>
-/* Android app: larger screens (Samsung tablets). Phone layout is unchanged. */
-@media (min-width:700px) and (min-height:600px){
-  html{font-size:18px}
-  .wrap{max-width:680px}
-}
-/* Tablet landscape: scoreboard on the left, points pad on the right. */
-@media (min-width:1000px) and (orientation:landscape){
-  .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:28px;row-gap:16px;align-items:start}
-  .wrap>*{grid-column:1/-1}
-  .wrap>.tables,.wrap>.names,.wrap>.players,.wrap>.lead,.wrap>.table,.wrap>#needs{grid-column:1}
-  .wrap>section.pad[data-ta="addPoints"]{grid-column:2;grid-row:auto/span 6}
-  .bg .club{width:min(70vw,820px)}
-}
-/* Big tablets: tools/tablet.js sets --z from the screen size. */
-.wrap,.voice{zoom:var(--z,1)}
-.voice{max-width:calc((100vw - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / var(--z,1))}
-</style>
-<script>/* Android app: scale the whole layout up on big tablets (e.g. Galaxy Tab Ultra, ~2000 CSS px wide)
-   so the scoreboard fills the screen instead of sitting small in the middle. Phones stay at 1. */
-(function(){
-  function fit(){
-    var w=innerWidth,h=innerHeight,z;
-    if(w>=1000&&w>h) z=Math.min(w/1300,h/640);   // landscape: two columns, ~1240px design width
-    else z=Math.min(w/720,h/1100);               // portrait: one column, 680px design width
-    z=Math.max(1,Math.min(z,2));
-    document.documentElement.style.setProperty('--z',z.toFixed(3));
-  }
-  fit();addEventListener('resize',fit);
-})();
-</script>
-</head>
-<body>
 <div class="bg" aria-hidden="true">
   <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
     <defs>
@@ -256,7 +288,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
 <div class="wrap">
   <header>
     <h1 data-t="title">Nugget Snooker Semafor</h1>
-    <span class="hdr-r"><span class="lang" role="group" aria-label="Jezik / Language"><button type="button" class="lgb" data-lang="hr" aria-pressed="true">HR</button><button type="button" class="lgb" data-lang="en" aria-pressed="false">EN</button></span><span class="frameno" id="frameno">Frame 1</span><button class="ovbtn" id="ovBtn" type="button" aria-pressed="false" hidden>Admin</button></span>
+    <span class="hdr-r"><span class="lang" role="group" aria-label="Jezik / Language / Taal"><button type="button" class="lgb" data-lang="hr" aria-pressed="true">HR</button><button type="button" class="lgb" data-lang="en" aria-pressed="false">EN</button><button type="button" class="lgb" data-lang="nl" aria-pressed="false">NL</button></span><span class="frameno" id="frameno">Frame 1</span><button class="ovbtn" id="ovBtn" type="button" aria-pressed="false" hidden>Admin</button></span>
   </header>
 
   <section class="confirm" id="pinBox" hidden data-ta="pinLogin" aria-label="Admin prijava">
@@ -273,12 +305,14 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
       <tbody id="ovRows"></tbody>
     </table></div>
     <button class="btn ghost" id="ovNew" type="button" data-t="newTable">+ Novi stol</button>
+    <div id="ovMore" class="ovmore"></div>
   </section>
 
   <nav class="tables" id="tables" data-ta="tables" aria-label="Stolovi"></nav>
 
   <div class="names"><input id="name0" data-tp="name1" data-ta="name1" placeholder="Ime igrača 1" aria-label="Ime igrača 1" autocomplete="off"><input id="name1" data-tp="name2" data-ta="name2" placeholder="Ime igrača 2" aria-label="Ime igrača 2" autocomplete="off"></div>
 
+  <div class="main"><div class="col-l">
   <div class="players">
     <button class="player" id="p0" aria-pressed="true"><span class="pname" id="n0">Igrač 1</span><span class="pts" id="s0">0</span><span class="frames"><span data-t="frames">Frameovi</span> <b id="f0">0</b></span><span class="hb" id="hb0"></span><span class="turn" id="t0">Za stolom</span></button>
     <button class="player" id="p1" aria-pressed="false"><span class="pname" id="n1">Igrač 2</span><span class="pts" id="s1">0</span><span class="frames"><span data-t="frames">Frameovi</span> <b id="f1">0</b></span><span class="hb" id="hb1"></span><span class="turn" id="t1"></span></button>
@@ -290,6 +324,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
     <button class="step" id="tblPlus" data-ta="oneMore" aria-label="Jedna kugla više na stolu">+</button>
   </div>
   <div class="needs" id="needs" hidden></div>
+  </div>
 
   <section class="pad" data-ta="addPoints" aria-label="Dodaj bodove">
     <div class="padlabel"><span data-t="pointsFor">Bodovi za</span> <strong id="who">Igrač 1</strong> · <span data-t="tapToSwitch">dodirni ime za promjenu</span></div>
@@ -319,6 +354,13 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
         <button class="btn foul" data-f="6" data-ta="foul6" aria-label="Faul na roza, 6 bodova protivniku">6</button>
         <button class="btn foul" data-f="7" data-ta="foul7" aria-label="Faul na crnoj, 7 bodova protivniku">7</button>
       </div>
+      <button class="btn ghost fmbtn" id="fmBtn" type="button" aria-pressed="false" data-t="fmArm">Faul i promašaj: isključeno</button>
+      <div class="xrow">
+        <button class="btn ghost" id="fbBtn" type="button">Slobodna kugla</button>
+        <button class="btn ghost" id="safeBtn" type="button" data-t="safety">Sigurnosni ⇄</button>
+        <button class="btn ghost" id="touchBtn" type="button" data-t="touch">Dodirna kugla</button>
+      </div>
+      <span class="hb" id="fbHint" data-t="fbHint">Slobodna kugla: nakon faula, kad je igrač snookeriran. Vrijedi kao kugla koju igra.</span>
     </div>
     <div class="hist" id="hist"></div>
     <div class="row">
@@ -327,11 +369,35 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
     </div>
   </section>
 
+  <div class="col-b">
+  <section class="confirm" id="foulBox" hidden aria-live="polite">
+    <p id="foulQ"></p>
+    <div class="row"><button class="btn" id="fbOpp" type="button"></button><button class="btn ghost" id="fbAgain" type="button"></button></div>
+    <button class="btn ghost" id="fbReplace" type="button" hidden></button>
+  </section>
+  <div class="needs snook" id="missWarn" hidden></div>
+  <section class="confirm" id="miss3Box" hidden>
+    <p id="miss3Q"></p>
+    <div class="row"><button class="btn" id="miss3Yes" type="button"></button><button class="btn ghost" id="miss3No" type="button" data-t="miss3No">Nastavi frame</button></div>
+  </section>
+  <section class="confirm" id="rsbBox" hidden>
+    <p data-t="rsbOn">Ponovno postavljena crna: igrač koji potopi crnu dobiva frame, a faul daje frame protivniku.</p>
+    <div class="row"><button class="btn ghost" id="rsbCancel" type="button" data-t="cancel">Odustani</button></div>
+  </section>
   <section class="confirm" id="tieBox" hidden>
     <p data-t="tieQ">Rezultat je izjednačen. Tko je dobio frame?</p>
     <div class="row"><button class="btn" id="tie0">Igrač 1</button><button class="btn" id="tie1">Igrač 2</button><button class="btn ghost" id="tieCancel" data-t="cancel">Odustani</button></div>
+    <button class="btn wood" id="rsbBtn" type="button" data-t="rsbBtn">Ponovno postavljena crna</button>
   </section>
+  </div></div>
 
+  <div class="openers">
+    <button class="btn ghost" id="openLogs" type="button" data-t="openLogs">Logovi</button>
+    <button class="btn ghost" id="openStats" type="button" data-t="openStats">Statistika</button>
+  </div>
+
+  <dialog class="dlg" id="dlgLogs" aria-labelledby="dlgLogsT">
+  <div class="dlg-h"><b id="dlgLogsT" data-t="openLogs">Logovi</b><button class="btn ghost dlg-x" type="button" data-close="dlgLogs" data-t="closeDlg">Zatvori</button></div>
   <section class="log flog">
     <h2 data-t="thisFrame">Ovaj frame</h2>
     <ol id="flog"></ol>
@@ -343,6 +409,17 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
     <ol id="log"></ol>
     <p class="empty" id="logEmpty" data-t="logEmpty">Još nema završenih frameova. Na kraju svakog framea pritisni Sljedeći frame.</p>
   </section>
+  </dialog>
+
+  <dialog class="dlg" id="dlgStats" aria-labelledby="dlgStatsT">
+  <div class="dlg-h"><b id="dlgStatsT" data-t="matchStats">Statistika meča</b><button class="btn ghost dlg-x" type="button" data-close="dlgStats" data-t="closeDlg">Zatvori</button></div>
+  <section class="log">
+    <div class="ovtbl-wrap"><table class="ovtbl mstats">
+      <thead><tr><th></th><th class="n" id="msN0">Igrač 1</th><th class="n" id="msN1">Igrač 2</th></tr></thead>
+      <tbody id="msRows"></tbody>
+    </table></div>
+  </section>
+  </dialog>
 
   <section class="pad" data-ta="settings" aria-label="Postavke">
     <div class="padlabel" data-t="match">Meč</div>
@@ -358,6 +435,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
   </section>
 </div>
 
+<div class="mini-bar" id="miniBar" aria-hidden="true"><span id="mbN0"></span><b id="mbS0"></b><span class="mb-f" id="mbF"></span><b id="mbS1"></b><span id="mbN1"></span></div>
 <div class="voice" id="voiceRow" hidden>
   <button class="mic" id="mic" type="button" aria-pressed="false" aria-label="Glas">🎤</button>
   <span class="heard" id="heard" data-t="voiceHint">Dodirni 🎤 i reci ime i bodove, npr. "Marko 15", "Marko crvena i crna", "Marko faul", "Sljedeći frame" ili "Poništi"</span>
@@ -369,7 +447,7 @@ let DEFN=['Igrač 1','Igrač 2'];
 let st,store;
 /* ---- Language (HR / EN) ---- */
 const LKEY='club-snooker-lang';
-let LANG=(()=>{try{return localStorage.getItem(LKEY)==='en'?'en':'hr';}catch(e){return 'hr';}})();
+let LANG=(()=>{try{const v=localStorage.getItem(LKEY);return v==='en'||v==='nl'?v:'hr';}catch(e){return 'hr';}})();
 const pl=(n,one,few,many)=>{const a=n%10,b=n%100;return a===1&&b!==11?one:(a>=2&&a<=4&&(b<12||b>14))?few:many;};
 const L={
 hr:{title:'Nugget Snooker Semafor',pinLogin:'Admin prijava',pinSet:'Postavi admin PIN',pinEnter:'Upiši admin PIN.',pinFirst:'Prvi put na ovom uređaju: odaberi PIN (najmanje 4 znamenke).',pinLen:'PIN mora imati 4 do 12 znamenki.',pinWrong:'Pogrešan PIN.',
@@ -381,14 +459,14 @@ hr:{title:'Nugget Snooker Semafor',pinLogin:'Admin prijava',pinSet:'Postavi admi
  undoLast:'Poništi zadnje',nextFrame:'Sljedeći frame',tieQ:'Rezultat je izjednačen. Tko je dobio frame?',thisFrame:'Ovaj frame',
  flogEmpty:'Ovdje će se prikazati svaki bod, faul i poništavanje u ovom frameu, uz ono što je glas čuo.',framesPlayed:'Odigrani frameovi',logEmpty:'Još nema završenih frameova. Na kraju svakog framea pritisni Sljedeći frame.',
  settings:'Postavke',match:'Meč',newMatch:'Novi meč',closeTable:'Zatvori stol',close:'Zatvori',keep:'Zadrži',resetQ:'Obrisati sve bodove, frameove i imena igrača?',clear:'Obriši',
- voiceHint:'Dodirni 🎤 i reci ime i bodove, npr. "Marko 15", "Marko crvena i crna", "Marko faul", "Sljedeći frame" ili "Poništi"',
+ voiceHint:'Dodirni 🎤 i reci npr. "Marko 15", "Marko crvena i crna", "Marko faul 5", "Marko faul i promašaj", "Vrati kugle", "Igra ponovno", "Slobodna kugla", "Sigurnosni", "Kraj breaka", "Dodirna kugla", "Ponovno postavljena crna", "Statistika", "Sljedeći frame" ili "Poništi"',
  player:n=>'Igrač '+n,table:n=>'Stol '+n,noPlayers:'Igrači nisu upisani',redsOn:r=>'Crvenih na stolu: '+r,onColour:c=>'Na redu: '+c+' (boje)',onColourShort:c=>'Na redu: '+c,cleared:'Stol je očišćen',
  cn:['Žuta','Zelena','Smeđa','Plava','Roza','Crna'],
  behind:(n,g,R)=>`${n} zaostaje ${g}, na stolu je još ${R}`,needAll:(n,R)=>`${n} treba svih ${R} preostalih za izjednačenje (ponovno postavljena crna)`,
  needSnk:(n,s,g,R)=>`${n} treba ${s} snooker${s>1?'a':''} (zaostaje ${g}, na stolu ${R})`,
  reds:r=>r+' crv.',left:R=>'još '+R,free:'slobodan',inPlay:n=>n+' u igri',kTables:'Stolovi',kFrames:'Odigrani frameovi',kFramesSub:'ukupno na svim stolovima',kPoints:'Ukupno bodova',kPointsSub:'svi stolovi',kBest:'Najveći break',kNone:'još nema',
  atTable:'Za stolom',level:'Izjednačeno',leads:(n,d)=>`${n} vodi za ${d}`,remain:R=>'Preostalo bodova: '+R,foulTag:' (faul)',last:'Zadnje: ',winner:'Pobjednik: ',heardQ:h=>'Čuto: "'+h+'"',
- bestBreak:(f,m)=>`Najbolji break ${f} · meč ${m}`,srcBall:'Kugla',srcTyped:'Upisano',srcVoice:'Glas',srcFoulBtn:'Tipka faul',srcUndo:'Poništeno',removed:'Uklonjeno: ',foulLog:'Faul: ',
+ bestBreak:(f,m)=>`Najbolji break ${f} · meč ${m}`,srcBall:'Kugla',srcTyped:'Upisano',srcVoice:'Glas',srcFoulBtn:'Tipka faul',srcUndo:'Poništeno',removed:'Uklonjeno: ',foulLog:'Faul: ',fmArm:'Faul i promašaj: isključeno',fmOn:'Faul i promašaj: UKLJUČENO (za sljedeći faul)',foulQ:(o,t)=>`Faul: ${o}. Što ${t} bira?`,fmQ:(o,t)=>`Faul i promašaj: ${o}. Što ${t} bira?`,plays:n=>`${n} igra`,again:n=>`${n} igra ponovno`,replace:n=>`Vrati kugle – ${n} ponovno`,logAgain:(t,o)=>`${t} traži da ${o} igra ponovno`,logReplace:o=>`Kugle vraćene, ${o} igra ponovno`,fmTag:' (faul i promašaj)',miss2:n=>`Upozorenje: ${n} ima 2 promašaja zaredom. Treći promašaj znači izgubljen frame (ako je igrač mogao pogoditi kuglu punim pogotkom).`,miss3Q:(n,o)=>`${n}: treći promašaj zaredom. Dodijeliti frame igraču ${o}?`,miss3Yes:o=>`Frame za ${o}`,miss3No:'Nastavi frame',rsbBtn:'Ponovno postavljena crna',rsbOn:'Ponovno postavljena crna: igrač koji potopi crnu dobiva frame, a faul daje frame protivniku.',srcRsb:'Ponovno postavljena crna',rsbWin:n=>`${n} dobiva frame na ponovno postavljenoj crnoj`,srcMiss:'Promašaj',kmiss:'promašaj',ksafe:'sigurnosni',matchStats:'Statistika meča',stPots:'Potopljene kugle',stPct:'Uspješnost pota',stFouls:'Faulovi',stFm:'Faul i promašaj',stSaf:'Sigurnosni udarci',stB50:'Breakovi 50–99',stC100:'Centuryji (100+)',stShot:'Prosječno vrijeme udarca',stTable:'Vrijeme za stolom',fTime:'Trajanje',kFouls:'Faulovi',kFoulsSub:n=>`od toga faul i promašaj: ${n}`,kBig:'Breakovi 50+',kBigSub:n=>`centuryja: ${n}`,kAvgF:'Prosječni frame',kAvgFSub:t=>`najduži ${t}`,kPct:'Uspješnost pota',kPctSub:'svi igrači',ovPlayers:'Statistika igrača',ovFrames:'Odigrani frameovi (svi stolovi)',cPl:'Igrač',cT:'Stol',cFr:'Fr.',cPts:'Bod.',cPot:'Pot',cPct:'Uspj.',cF:'Faul',cFm:'F+P',cSaf:'Sig.',cMax:'Max',cTime:'Vrijeme',cScore:'Rezultat',cWin:'Pobjednik',cDur:'Trajanje',ovNoFrames:'Još nema odigranih frameova.',ovNote:'Prikazani su stolovi s ovog uređaja.',vNotNow:'to sada nije moguće',vRsbNo:'ponovno postavljena crna samo kad je rezultat izjednačen',openLogs:'Logovi',openStats:'Statistika',closeDlg:'Zatvori',freeBall:v=>`Slobodna kugla +${v}`,fbNone:'Slobodna kugla',safety:'Sigurnosni ⇄',touch:'Dodirna kugla',fbHint:'Slobodna kugla: nakon faula, kad je igrač snookeriran. Vrijedi kao kugla koju igra.',srcFb:'Slobodna kugla',srcSafety:'Sigurnosni',srcTouch:'Dodirna kugla',touchLog:'Dodirna kugla: ',touchNote:' (pomak dodirne kugle = faul, min. 4)',safetyLog:'Sigurnosni udarac: ',
  closeQ:n=>`Zatvoriti stol ${n} i obrisati njegov rezultat?`,voice:'Glas',stopListen:'Zaustavi slušanje',listening:x=>`Slušam… reci "${x} 16"`,micDenied:'Mikrofon nije dopušten. Upiši bodove.',voiceFail:'Glas se nije pokrenuo. Dodirni ponovno.',
  vUndone:'poništeno',vNext:'sljedeći frame',vNoName:'Ništa nije dodano: ime nije prepoznato',vNoNameSay:(a,b,v)=>`ime nije prepoznato, ništa nije dodano. Reci "${a} ${v}" ili "${b} ${v}"`,vFoul:(a,b,v)=>`faul: ${a}, ${b} +${v}`,
  vHeard:'Čuto: ',vNoPts:' (bodovi nisu prepoznati)',vNoPtsLog:'Ništa nije dodano: bodovi nisu prepoznati'},
@@ -401,21 +479,41 @@ en:{title:'Nugget Snooker Scoreboard',pinLogin:'Admin login',pinSet:'Set admin P
  undoLast:'Undo last',nextFrame:'Next frame',tieQ:'The score is level. Who won the frame?',thisFrame:'This frame',
  flogEmpty:'Every point, foul and undo in this frame shows here, with what the voice heard.',framesPlayed:'Frames played',logEmpty:'No finished frames yet. Press Next frame at the end of each frame.',
  settings:'Settings',match:'Match',newMatch:'New match',closeTable:'Close table',close:'Close',keep:'Keep',resetQ:'Clear all points, frames and player names?',clear:'Clear',
- voiceHint:'Tap 🎤 and say a name and points, e.g. "Mark 15", "Mark red and black", "Mark foul", "Next frame" or "Undo"',
+ voiceHint:'Tap 🎤 and say e.g. "Mark 15", "Mark red and black", "Mark foul 5", "Mark foul and miss", "Replace balls", "Play again", "Free ball", "Safety", "End break", "Touching ball", "Re-spotted black", "Stats", "Next frame" or "Undo"',
  player:n=>'Player '+n,table:n=>'Table '+n,noPlayers:'No players yet',redsOn:r=>'Reds on the table: '+r,onColour:c=>'On: '+c+' (colours)',onColourShort:c=>'On: '+c,cleared:'Table cleared',
  cn:['Yellow','Green','Brown','Blue','Pink','Black'],
  behind:(n,g,R)=>`${n} is ${g} behind, ${R} left on the table`,needAll:(n,R)=>`${n} needs all ${R} remaining to tie (re-spotted black)`,
  needSnk:(n,s,g,R)=>`${n} needs ${s} snooker${s>1?'s':''} (${g} behind, ${R} on the table)`,
  reds:r=>r+(r===1?' red':' reds'),left:R=>R+' left',free:'free',inPlay:n=>n+' in play',kTables:'Tables',kFrames:'Frames played',kFramesSub:'across all tables',kPoints:'Total points',kPointsSub:'all tables',kBest:'Highest break',kNone:'none yet',
  atTable:'At the table',level:'Level',leads:(n,d)=>`${n} leads by ${d}`,remain:R=>'Points remaining: '+R,foulTag:' (foul)',last:'Last: ',winner:'Winner: ',heardQ:h=>'Heard: "'+h+'"',
- bestBreak:(f,m)=>`Best break ${f} · match ${m}`,srcBall:'Ball',srcTyped:'Typed',srcVoice:'Voice',srcFoulBtn:'Foul button',srcUndo:'Undone',removed:'Removed: ',foulLog:'Foul: ',
+ bestBreak:(f,m)=>`Best break ${f} · match ${m}`,srcBall:'Ball',srcTyped:'Typed',srcVoice:'Voice',srcFoulBtn:'Foul button',srcUndo:'Undone',removed:'Removed: ',foulLog:'Foul: ',fmArm:'Foul and miss: off',fmOn:'Foul and miss: ON (for the next foul)',foulQ:(o,t)=>`Foul by ${o}. What does ${t} choose?`,fmQ:(o,t)=>`Foul and miss by ${o}. What does ${t} choose?`,plays:n=>`${n} plays`,again:n=>`${n} plays again`,replace:n=>`Replace balls – ${n} again`,logAgain:(t,o)=>`${t} asks ${o} to play again`,logReplace:o=>`Balls replaced, ${o} plays again`,fmTag:' (foul and miss)',miss2:n=>`Warning: ${n} has 2 misses in a row. A third miss forfeits the frame (if a full-ball hit was possible).`,miss3Q:(n,o)=>`${n}: third miss in a row. Award the frame to ${o}?`,miss3Yes:o=>`Frame to ${o}`,miss3No:'Continue frame',rsbBtn:'Re-spotted black',rsbOn:'Re-spotted black: whoever pots the black wins the frame, and a foul gives the frame to the opponent.',srcRsb:'Re-spotted black',rsbWin:n=>`${n} wins the frame on the re-spotted black`,srcMiss:'Miss',kmiss:'miss',ksafe:'safety',matchStats:'Match stats',stPots:'Balls potted',stPct:'Pot success',stFouls:'Fouls',stFm:'Foul and miss',stSaf:'Safeties',stB50:'Breaks 50–99',stC100:'Centuries (100+)',stShot:'Average shot time',stTable:'Time at the table',fTime:'Duration',kFouls:'Fouls',kFoulsSub:n=>`foul and miss: ${n}`,kBig:'Breaks 50+',kBigSub:n=>`centuries: ${n}`,kAvgF:'Average frame',kAvgFSub:t=>`longest ${t}`,kPct:'Pot success',kPctSub:'all players',ovPlayers:'Player stats',ovFrames:'Frames played (all tables)',cPl:'Player',cT:'Table',cFr:'Fr.',cPts:'Pts',cPot:'Pots',cPct:'Pot %',cF:'Fouls',cFm:'F&M',cSaf:'Saf.',cMax:'Max',cTime:'Time',cScore:'Score',cWin:'Winner',cDur:'Duration',ovNoFrames:'No frames played yet.',ovNote:'Showing the tables on this device.',vNotNow:'not possible right now',vRsbNo:'re-spotted black only when the score is level',openLogs:'Logs',openStats:'Stats',closeDlg:'Close',freeBall:v=>`Free ball +${v}`,fbNone:'Free ball',safety:'Safety ⇄',touch:'Touching ball',fbHint:'Free ball: after a foul, when the player is snookered. Worth the ball they are on.',srcFb:'Free ball',srcSafety:'Safety',srcTouch:'Touching ball',touchLog:'Touching ball: ',touchNote:' (moving the touching ball = foul, min. 4)',safetyLog:'Safety shot: ',
  closeQ:n=>`Close table ${n} and delete its score?`,voice:'Voice',stopListen:'Stop listening',listening:x=>`Listening… say "${x} 16"`,micDenied:'Microphone not allowed. Type the points.',voiceFail:'Voice did not start. Tap again.',
  vUndone:'undone',vNext:'next frame',vNoName:'Nothing added: name not recognised',vNoNameSay:(a,b,v)=>`name not recognised, nothing added. Say "${a} ${v}" or "${b} ${v}"`,vFoul:(a,b,v)=>`foul: ${a}, ${b} +${v}`,
- vHeard:'Heard: ',vNoPts:' (points not recognised)',vNoPtsLog:'Nothing added: points not recognised'}
+ vHeard:'Heard: ',vNoPts:' (points not recognised)',vNoPtsLog:'Nothing added: points not recognised'},
+nl:{title:'Nugget Snooker Scorebord',pinLogin:'Admin-login',pinSet:'Admin-pincode instellen',pinEnter:'Voer de admin-pincode in.',pinFirst:'Eerste keer op dit apparaat: kies een pincode (minstens 4 cijfers).',pinLen:'De pincode moet 4 tot 12 cijfers hebben.',pinWrong:'Verkeerde pincode.',
+ confirm:'Bevestigen',cancel:'Annuleren',adminConsole:'Admin-console',ovHint:'Tik op een rij om punten in te voeren',logout:'Uitloggen',thTable:'Tafel',thPlayers:'Spelers',thPoints:'Punten',newTable:'+ Nieuwe tafel',tables:'Tafels',
+ name1:'Naam speler 1',name2:'Naam speler 2',frames:'Frames',ballsOnTable:'Ballen op tafel',oneLess:'Eén bal minder op tafel',oneMore:'Eén bal meer op tafel',addPoints:'Punten toevoegen',
+ pointsFor:'Punten voor',tapToSwitch:'tik op een naam om te wisselen',endBreak:'Einde break ⇄',amountPh:'Punten, bijv. 16',amountAria:'Gescoorde punten',add:'Toevoegen',
+ ball1:'Rood, 1 punt',ball2:'Geel, 2 punten',ball3:'Groen, 3 punten',ball4:'Bruin, 4 punten',ball5:'Blauw, 5 punten',ball6:'Roze, 6 punten',ball7:'Zwart, 7 punten',
+ foulLbl:'Fout:',pointsTo:'punten voor',foul4btn:'Fout 4',foul4:'Fout of misser, 4 punten voor de tegenstander',foul5:'Fout op blauw, 5 punten voor de tegenstander',foul6:'Fout op roze, 6 punten voor de tegenstander',foul7:'Fout op zwart, 7 punten voor de tegenstander',
+ undoLast:'Laatste ongedaan maken',nextFrame:'Volgend frame',tieQ:'De stand is gelijk. Wie heeft het frame gewonnen?',thisFrame:'Dit frame',
+ flogEmpty:'Elk punt, elke fout en elke correctie in dit frame staat hier, met wat de spraak hoorde.',framesPlayed:'Gespeelde frames',logEmpty:'Nog geen afgeronde frames. Druk aan het eind van elk frame op Volgend frame.',
+ settings:'Instellingen',match:'Wedstrijd',newMatch:'Nieuwe wedstrijd',closeTable:'Tafel sluiten',close:'Sluiten',keep:'Behouden',resetQ:'Alle punten, frames en spelersnamen wissen?',clear:'Wissen',
+ voiceHint:'Tik op 🎤 en zeg bijv. "Mark 15", "Mark rood en zwart", "Mark fout 5", "Mark fout en mis", "Ballen terugleggen", "Opnieuw spelen", "Vrije bal", "Safety", "Einde break", "Rakende bal", "Zwart opnieuw", "Statistieken", "Volgend frame" of "Ongedaan"',
+ player:n=>'Speler '+n,table:n=>'Tafel '+n,noPlayers:'Nog geen spelers',redsOn:r=>'Rode ballen op tafel: '+r,onColour:c=>'Aan de beurt: '+c+' (kleuren)',onColourShort:c=>'Aan de beurt: '+c,cleared:'Tafel leeg',
+ cn:['Geel','Groen','Bruin','Blauw','Roze','Zwart'],
+ behind:(n,g,R)=>`${n} staat ${g} achter, nog ${R} op tafel`,needAll:(n,R)=>`${n} heeft alle ${R} resterende punten nodig voor gelijkspel (zwart opnieuw)`,
+ needSnk:(n,s,g,R)=>`${n} heeft ${s} snooker${s>1?'s':''} nodig (${g} achter, ${R} op tafel)`,
+ reds:r=>r+(r===1?' rode':' rode'),left:R=>'nog '+R,free:'vrij',inPlay:n=>n+' in spel',kTables:'Tafels',kFrames:'Gespeelde frames',kFramesSub:'over alle tafels',kPoints:'Totaal punten',kPointsSub:'alle tafels',kBest:'Hoogste break',kNone:'nog geen',
+ atTable:'Aan tafel',level:'Gelijk',leads:(n,d)=>`${n} staat ${d} voor`,remain:R=>'Resterende punten: '+R,foulTag:' (fout)',last:'Laatste: ',winner:'Winnaar: ',heardQ:h=>'Gehoord: "'+h+'"',
+ bestBreak:(f,m)=>`Beste break ${f} · wedstrijd ${m}`,srcBall:'Bal',srcTyped:'Getypt',srcVoice:'Spraak',srcFoulBtn:'Fout-knop',srcUndo:'Ongedaan',removed:'Verwijderd: ',foulLog:'Fout: ',fmArm:'Fout en mis: uit',fmOn:'Fout en mis: AAN (voor de volgende fout)',foulQ:(o,t)=>`Fout van ${o}. Wat kiest ${t}?`,fmQ:(o,t)=>`Fout en mis van ${o}. Wat kiest ${t}?`,plays:n=>`${n} speelt`,again:n=>`${n} speelt opnieuw`,replace:n=>`Ballen terug – ${n} opnieuw`,logAgain:(t,o)=>`${t} laat ${o} opnieuw spelen`,logReplace:o=>`Ballen teruggelegd, ${o} speelt opnieuw`,fmTag:' (fout en mis)',miss2:n=>`Let op: ${n} heeft 2 missers op rij. Een derde misser kost het frame (als een volle raak mogelijk was).`,miss3Q:(n,o)=>`${n}: derde misser op rij. Frame toekennen aan ${o}?`,miss3Yes:o=>`Frame voor ${o}`,miss3No:'Frame doorgaan',rsbBtn:'Zwart opnieuw',rsbOn:'Zwart opnieuw: wie de zwarte pot wint het frame, en een fout geeft het frame aan de tegenstander.',srcRsb:'Zwart opnieuw',rsbWin:n=>`${n} wint het frame op de opnieuw geplaatste zwarte`,srcMiss:'Misser',kmiss:'misser',ksafe:'safety',matchStats:'Wedstrijdstatistieken',stPots:'Gepotte ballen',stPct:'Potsucces',stFouls:'Fouten',stFm:'Fout en mis',stSaf:'Safety’s',stB50:'Breaks 50–99',stC100:'Centuries (100+)',stShot:'Gemiddelde stoottijd',stTable:'Tijd aan tafel',fTime:'Duur',kFouls:'Fouten',kFoulsSub:n=>`waarvan fout en mis: ${n}`,kBig:'Breaks 50+',kBigSub:n=>`centuries: ${n}`,kAvgF:'Gemiddeld frame',kAvgFSub:t=>`langste ${t}`,kPct:'Potsucces',kPctSub:'alle spelers',ovPlayers:'Spelersstatistieken',ovFrames:'Gespeelde frames (alle tafels)',cPl:'Speler',cT:'Tafel',cFr:'Fr.',cPts:'Ptn',cPot:'Pots',cPct:'Pot %',cF:'Fout',cFm:'F&M',cSaf:'Saf.',cMax:'Max',cTime:'Tijd',cScore:'Stand',cWin:'Winnaar',cDur:'Duur',ovNoFrames:'Nog geen gespeelde frames.',ovNote:'Tafels op dit apparaat.',vNotNow:'nu niet mogelijk',vRsbNo:'zwart opnieuw alleen bij gelijke stand',openLogs:'Logboek',openStats:'Statistieken',closeDlg:'Sluiten',freeBall:v=>`Vrije bal +${v}`,fbNone:'Vrije bal',safety:'Safety ⇄',touch:'Rakende bal',fbHint:'Vrije bal: na een fout, als de speler gesnookerd is. Telt als de bal die aan de beurt is.',srcFb:'Vrije bal',srcSafety:'Safety',srcTouch:'Rakende bal',touchLog:'Rakende bal: ',touchNote:' (rakende bal bewegen = fout, min. 4)',safetyLog:'Safety: ',
+ closeQ:n=>`Tafel ${n} sluiten en de stand verwijderen?`,voice:'Spraak',stopListen:'Stop met luisteren',listening:x=>`Luistert… zeg "${x} 16"`,micDenied:'Microfoon niet toegestaan. Typ de punten.',voiceFail:'Spraak is niet gestart. Tik opnieuw.',
+ vUndone:'ongedaan gemaakt',vNext:'volgend frame',vNoName:'Niets toegevoegd: naam niet herkend',vNoNameSay:(a,b,v)=>`naam niet herkend, niets toegevoegd. Zeg "${a} ${v}" of "${b} ${v}"`,vFoul:(a,b,v)=>`fout: ${a}, ${b} +${v}`,
+ vHeard:'Gehoord: ',vNoPts:' (punten niet herkend)',vNoPtsLog:'Niets toegevoegd: punten niet herkend'}
 };
 const tx=(k,...a)=>{const v=L[LANG][k]??L.hr[k];return typeof v==='function'?v(...a):v;};
-const srcLabel=v=>{for(const k of ['srcBall','srcTyped','srcVoice','srcFoulBtn','srcUndo'])if(v===L.hr[k]||v===L.en[k])return tx(k);return v;};
-const isDefName=(n,i)=>n==='Igrač '+(i+1)||n==='Player '+(i+1);
+const srcLabel=v=>{for(const k of ['srcBall','srcTyped','srcVoice','srcFoulBtn','srcUndo','srcFb','srcSafety','srcTouch','srcMiss','srcRsb'])if(v===L.hr[k]||v===L.en[k]||v===L.nl[k])return tx(k);return v;};
+const isDefName=(n,i)=>n==='Igrač '+(i+1)||n==='Player '+(i+1)||n==='Speler '+(i+1);
 function applyLang(){
   document.documentElement.lang=LANG;
   document.title=tx('title');
@@ -539,8 +637,36 @@ function renderOverview(){
     [tx('kPoints'),points,tx('kPointsSub')],
     [tx('kBest'),top.v||'–',top.v?top.who+' · '+tx('table',top.t).toLowerCase():tx('kNone')]
   ];
+  {const A={fouls:0,fm:0,b50:0,c100:0,pots:0,miss:0},durs=[];
+   store.games.forEach(g=>{const all=[fStats(g.entries,g.brk),...g.frames.filter(f=>f.st).map(f=>f.st)];for(const r of all)for(const i of [0,1]){A.fouls+=r.fouls[i];A.fm+=r.fm[i];A.b50+=r.b50[i];A.c100+=r.c100[i];A.pots+=r.pots[i];A.miss+=r.miss[i];}for(const f of g.frames)if(f.dur)durs.push(f.dur);});
+   const avg=durs.length?durs.reduce((a,b)=>a+b,0)/durs.length:0;
+   k.push([tx('kFouls'),A.fouls,tx('kFoulsSub',A.fm)],[tx('kBig'),A.b50+A.c100,tx('kBigSub',A.c100)],[tx('kAvgF'),avg?mmss(avg):'–',durs.length?tx('kAvgFSub',mmss(Math.max(...durs))):tx('kNone')],[tx('kPct'),A.pots+A.miss?Math.round(100*A.pots/(A.pots+A.miss))+'%':'–',tx('kPctSub')]);}
+  renderOvMore();
   $('ovKpis').innerHTML='';
   for(const [l,v,sub] of k){const d=document.createElement('div');d.className='kpi';d.innerHTML='<span class="kl"></span><span class="kv"></span><span class="ks"></span>';d.children[0].textContent=l;d.children[1].textContent=v;d.children[2].textContent=sub;$('ovKpis').appendChild(d);}
+}
+function renderOvMore(){
+  const box=$('ovMore');box.innerHTML='';
+  const mk=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
+  const table=(heads,rows,numFrom)=>{const w=mk('div',null,'ovtbl-wrap'),t=mk('table',null,'ovtbl'),th=mk('thead'),hr=mk('tr'),tb=mk('tbody');
+    heads.forEach((h,i)=>hr.appendChild(mk('th',h,i>=numFrom?'n':'')));th.appendChild(hr);t.appendChild(th);
+    for(const r of rows){const tr=mk('tr');r.forEach((c,i)=>tr.appendChild(mk('td',String(c),i>=numFrom?'n':'')));tb.appendChild(tr);}
+    t.appendChild(tb);w.appendChild(t);return w;};
+  const prow=[],frows=[];
+  store.games.forEach((g,gi)=>{
+    const tot=fStats(g.entries,g.brk),tt=[...(g.tt||[0,0])];
+    for(const f of g.frames){if(f.st)for(const k in tot)for(const i of [0,1])tot[k][i]+=f.st[k][i];if(f.tt)for(const i of [0,1])tt[i]+=f.tt[i];}
+    const S=gameStats(g);
+    for(const i of [0,1]){const a=tot.pots[i]+tot.miss[i];
+      prow.push([g.names[i],gi+1,S.fw[i],S.pts[i],tot.pots[i],a?Math.round(100*tot.pots[i]/a)+'%':'–',tot.fouls[i],tot.fm[i],tot.saf[i],tot.b50[i],tot.c100[i],S.mb[i]||'–',mmss(tt[i])]);}
+    g.frames.forEach((f,fi)=>frows.push([tx('table',gi+1)+' · F'+(fi+1),`${g.names[0]} ${f.scores[0]} – ${f.scores[1]} ${g.names[1]}`,g.names[f.winner],f.dur?mmss(f.dur):'–']));
+  });
+  box.appendChild(mk('h3',tx('ovPlayers')));
+  box.appendChild(table([tx('cPl'),tx('cT'),tx('cFr'),tx('cPts'),tx('cPot'),tx('cPct'),tx('cF'),tx('cFm'),tx('cSaf'),'50+','100+',tx('cMax'),tx('cTime')],prow,1));
+  box.appendChild(mk('h3',tx('ovFrames')));
+  if(frows.length) box.appendChild(table(['',tx('cScore'),tx('cWin'),tx('cDur')],frows.reverse(),3));
+  else box.appendChild(mk('p',tx('ovNoFrames'),'empty'));
+  const nt=mk('p',tx('ovNote'),'hist');nt.style.cssText='background:rgba(10,40,28,.92);border-radius:8px;padding:6px 10px;align-self:flex-start;margin:0';box.appendChild(nt);
 }
 /* Admin access: hidden unless unlocked with a PIN on this device. Unlock: open with #admin or tap the title 5 times. */
 const AKEY='club-snooker-admin';
@@ -590,9 +716,20 @@ function render(){
     if(document.activeElement!==$('name'+i)) $('name'+i).value=st.names[i]===DEFN[i]?'':st.names[i];
   }
   $('who').textContent=st.names[st.active];
+  {const v=fbVal();$('fbBtn').textContent=v?tx('freeBall',v):tx('fbNone');$('fbBtn').disabled=!v;}
   $('fouler').textContent=st.names[st.active];
   $('foulTo').textContent=st.names[1-st.active];
-  $('frameno').textContent=tx('table',store.cur+1)+' · Frame '+(st.frames.length+1);
+  tick();
+  $('frameno').textContent=frameLabel();
+  $('fmBtn').setAttribute('aria-pressed',!!st.fmArm);$('fmBtn').textContent=tx(st.fmArm?'fmOn':'fmArm');
+  {const p=st.pend;$('foulBox').hidden=!p;if(p){const o=st.names[p.by],t=st.names[1-p.by];$('foulQ').textContent=tx(p.fm?'fmQ':'foulQ',o,t);$('fbOpp').textContent=tx('plays',t);$('fbAgain').textContent=tx('again',o);$('fbReplace').hidden=!p.fm;$('fbReplace').textContent=tx('replace',o);}}
+  {const r=missRun();$('missWarn').hidden=!(r.n===2);if(r.n===2)$('missWarn').textContent=tx('miss2',st.names[r.who]);
+   $('miss3Box').hidden=!(st.m3&&r.n>=3);if(st.m3&&r.n>=3){$('miss3Q').textContent=tx('miss3Q',st.names[r.who],st.names[1-r.who]);$('miss3Yes').textContent=tx('miss3Yes',st.names[1-r.who]);}}
+  $('rsbBox').hidden=!st.rsb;
+  renderStats();
+  $('mbN0').textContent=st.names[0];$('mbN1').textContent=st.names[1];$('mbS0').textContent=st.scores[0];$('mbS1').textContent=st.scores[1];
+  $('mbN0').classList.toggle('on',st.active===0);$('mbN1').classList.toggle('on',st.active===1);
+  {const bk=st.brk&&st.brk.steps.length?sumSteps(st.brk):0;$('mbF').textContent=st.frames.filter(f=>f.winner===0).length+' ('+(st.frames.length+1)+') '+st.frames.filter(f=>f.winner===1).length+(bk?' · B '+bk:'');}
   renderTables();
   if(ovIsOpen()) renderOverview();
   const d=st.scores[0]-st.scores[1];
@@ -603,14 +740,14 @@ function render(){
   const nd=needsText();
   $('needs').hidden=!nd;
   if(nd){$('needs').textContent=nd.text;$('needs').classList.toggle('snook',nd.snook);}
-  const last=st.entries.slice(-4).reverse().map(e=>`${st.names[e.p]} +${e.v}${e.foul?tx('foulTag'):''}`);
+  const last=st.entries.filter(e=>!e.kind).slice(-4).reverse().map(e=>`${st.names[e.p]} +${e.v}${e.foul?tx('foulTag'):''}`);
   $('hist').textContent=last.length?tx('last')+last.join(' · '):'';
   const log=$('log');log.innerHTML='';
   st.frames.forEach((f,i)=>{
     const li=document.createElement('li');
     li.innerHTML=`<span class="fn">F${i+1}</span><span></span><span class="w"></span>`;
     li.children[1].textContent=`${st.names[0]} ${f.scores[0]} – ${f.scores[1]} ${st.names[1]}`;
-    li.children[2].textContent=tx('winner')+st.names[f.winner];
+    li.children[2].textContent=tx('winner')+st.names[f.winner]+(f.dur?' · '+mmss(f.dur):'');
     log.appendChild(li);
   });
   $('logEmpty').hidden=st.frames.length>0;
@@ -634,6 +771,17 @@ function render(){
   for(const i of [0,1]) $('hb'+i).textContent=bb.mb[i]?tx('bestBreak',bb.fb[i]||'–',bb.mb[i]):'';
   save();
 }
+function frameLabel(){ensure();return tx('table',store.cur+1)+' · Frame '+(st.frames.length+1)+' · '+mmss(now()-st.fStart);}
+function renderStats(){
+  const cur=fStats(st.entries,st.brk),tot=JSON.parse(JSON.stringify(cur)),tt=[...(st.tt||[0,0])];
+  for(const f of st.frames){if(f.st)for(const k in tot)for(const i of [0,1])tot[k][i]+=f.st[k][i];if(f.tt)for(const i of [0,1])tt[i]+=f.tt[i];}
+  $('msN0').textContent=st.names[0];$('msN1').textContent=st.names[1];
+  const pct=i=>{const a=tot.pots[i]+tot.miss[i];return a?Math.round(100*tot.pots[i]/a)+'%':'–';};
+  const shot=i=>{const n=tot.pots[i]+tot.miss[i]+tot.saf[i]+tot.fouls[i];return n?Math.round(tt[i]/n/1000)+' s':'–';};
+  const rows=[['stPots',i=>tot.pots[i]],['stPct',pct],['stFouls',i=>tot.fouls[i]],['stFm',i=>tot.fm[i]],['stSaf',i=>tot.saf[i]],['stB50',i=>tot.b50[i]],['stC100',i=>tot.c100[i]],['stShot',shot],['stTable',i=>mmss(tt[i])]];
+  const tb=$('msRows');tb.innerHTML='';
+  for(const [k,fn] of rows){const tr=document.createElement('tr');tr.innerHTML='<td></td><td class="n"></td><td class="n"></td>';tr.children[0].textContent=tx(k);tr.children[1].textContent=fn(0);tr.children[2].textContent=fn(1);tb.appendChild(tr);}
+}
 function logIt(src,text,heard,miss,balls){
   if(!Array.isArray(st.flog)) st.flog=[];
   st.flog.push({t:Date.now(),src,text,heard:heard||'',miss:!!miss,score:[...st.scores],balls:balls||null});
@@ -641,7 +789,8 @@ function logIt(src,text,heard,miss,balls){
 /* ---- Break: tapped balls build one break until it is ended ---- */
 const sumSteps=b=>b.steps.reduce((a,x)=>a+x.v,0);
 function tapBall(v){
-  v=Number(v);
+  v=Number(v);st.pend=null;
+  if(st.rsb&&v===7){const w=st.active;if(st.brk&&st.brk.p!==w)commitBreak();if(!st.brk)st.brk={p:w,steps:[]};st.scores[w]+=7;st.brk.steps.push({v:7,prev:st.pos});logIt(tx('srcRsb'),tx('rsbWin',st.names[w]));endFrame(w);return;}
   if(st.brk&&st.brk.p!==st.active) commitBreak();
   if(!st.brk) st.brk={p:st.active,steps:[]};
   const prev=st.pos;
@@ -649,6 +798,39 @@ function tapBall(v){
   else if(st.pos>=15&&st.pos<MAXPOS&&v===COLS[st.pos-15]) st.pos++;
   st.scores[st.active]+=v;
   st.brk.steps.push({v,prev});
+  render();
+}
+const now=()=>Date.now();
+function ensure(){if(!Array.isArray(st.tt))st.tt=[0,0];if(!st.fStart)st.fStart=now();}
+function tick(){ensure();const t=now();if(typeof st.tAct==='number'&&st.tAt)st.tt[st.tAct]+=Math.min(t-st.tAt,30*60000);st.tAt=t;st.tAct=st.active;}
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+function fStats(entries,brk){
+  const r={pots:[0,0],miss:[0,0],saf:[0,0],fouls:[0,0],fm:[0,0],b50:[0,0],c100:[0,0]};
+  for(const e of entries||[]){
+    if(e.brk){r.pots[e.p]+=e.brk.length;if(e.v>=100)r.c100[e.p]++;else if(e.v>=50)r.b50[e.p]++;}
+    else if(e.foul){const o=1-e.p;r.fouls[o]++;if(e.fm)r.fm[o]++;}
+    else if(e.kind==='miss')r.miss[e.p]++;
+    else if(e.kind==='safe')r.saf[e.p]++;
+  }
+  if(brk&&brk.steps&&brk.steps.length){r.pots[brk.p]+=brk.steps.length;const v=brk.steps.reduce((a,x)=>a+x.v,0);if(v>=100)r.c100[brk.p]++;else if(v>=50)r.b50[brk.p]++;}
+  return r;
+}
+function missRun(){let n=0,who=null;for(let i=st.entries.length-1;i>=0;i--){const e=st.entries[i];if(!(e.foul&&e.fm))break;const o=1-e.p;if(who===null)who=o;if(o!==who)break;n++;}if(st.brk&&st.brk.steps.length)n=0;return {n,who};}
+function endBreakAs(kind){
+  const p=st.brk?st.brk.p:st.active;
+  commitBreak();st.pend=null;
+  st.entries.push({p,v:0,kind,prev:st.pos});
+  logIt(tx(kind==='safe'?'srcSafety':'srcMiss'),kind==='safe'?tx('safetyLog')+st.names[p]:`${st.names[p]} – ${tx('kmiss')}`);
+  st.active=1-p;render();
+}
+const fbVal=()=>st.pos<15?1:(st.pos<MAXPOS?COLS[st.pos-15]:0);
+function freeBall(){
+  const v=fbVal();if(!v)return;st.pend=null;
+  if(st.brk&&st.brk.p!==st.active) commitBreak();
+  if(!st.brk) st.brk={p:st.active,steps:[]};
+  st.scores[st.active]+=v;
+  st.brk.steps.push({v,prev:st.pos,fb:true});
+  logIt(tx('srcFb'),`${st.names[st.active]} +${v}`);
   render();
 }
 function commitBreak(){
@@ -668,7 +850,7 @@ function bestBreaks(){
 }
 const miniBalls=(el,balls)=>{el.innerHTML='';for(const v of balls){const m=document.createElement('span');m.className='mini b'+v;el.appendChild(m);}};
 function add(v,isBall,meta){
-  if(st.brk) commitBreak();
+  if(st.brk) commitBreak();st.pend=null;
   v=Math.round(Number(v));
   if(!v||v<1||v>200) return;
   const prev=st.pos;
@@ -685,18 +867,23 @@ function add(v,isBall,meta){
 function foul(v,by=st.active,meta){
   if(st.brk) commitBreak();
   v=Math.min(7,Math.max(4,Math.round(Number(v))||4));
-  const to=1-by;
+  const to=1-by,fm=!!st.fmArm;st.fmArm=false;
   st.scores[to]+=v;
-  st.entries.push({p:to,v,prev:st.pos,foul:true});
+  st.entries.push({p:to,v,prev:st.pos,foul:true,fm});
   st.active=to;
-  logIt(meta?.src||tx('srcFoulBtn'),`${tx('foulLog')}${st.names[by]} → ${st.names[to]} +${v}`,meta?.heard);
+  logIt(meta?.src||tx('srcFoulBtn'),`${tx('foulLog')}${st.names[by]} → ${st.names[to]} +${v}${fm?tx('fmTag'):''}`,meta?.heard,fm);
+  if(st.rsb){logIt(tx('srcRsb'),tx('rsbWin',st.names[to]));endFrame(to);return {to,v};}
+  st.pend={by,fm};
+  const mr=missRun();if(fm&&mr.n>=3)st.m3=true;
   render();
   return {to,v};
 }
 function endFrame(winner){
   if(st.brk) commitBreak();
-  st.frames.push({scores:[...st.scores],winner,best:bestBreaks().fb});
+  tick();
+  st.frames.push({scores:[...st.scores],winner,best:bestBreaks().fb,dur:now()-st.fStart,tt:[...st.tt],st:fStats(st.entries,null)});
   st.scores=[0,0];st.entries=[];st.pos=0;st.flog=[];st.brk=null;
+  st.fStart=now();st.tt=[0,0];st.pend=null;st.rsb=false;st.m3=false;st.fmArm=false;$('rsbBox').hidden=true;
   $('tieBox').hidden=true;
   render();
 }
@@ -712,14 +899,34 @@ function start(seed){
   $('addBtn').addEventListener('click',doAdd);
   $('amount').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doAdd();}});
   document.querySelectorAll('.ball').forEach(b=>b.onclick=()=>tapBall(b.dataset.v));
-  $('endBreak').onclick=()=>{const b=st.brk;commitBreak();if(b)st.active=1-b.p;render();};
+  $('endBreak').onclick=()=>endBreakAs('miss');
+  $('fmBtn').onclick=()=>{st.fmArm=!st.fmArm;render();};
+  $('fbOpp').onclick=()=>{st.pend=null;render();};
+  $('fbAgain').onclick=()=>{const p=st.pend;if(!p)return;st.active=p.by;logIt(tx('srcFoulBtn'),tx('logAgain',st.names[1-p.by],st.names[p.by]));st.pend=null;render();};
+  $('fbReplace').onclick=()=>{const p=st.pend;if(!p)return;st.active=p.by;logIt(tx('srcFoulBtn'),tx('logReplace',st.names[p.by]));st.pend=null;render();};
+  $('miss3Yes').onclick=()=>{const r=missRun();st.m3=false;endFrame(r.who===null?1-st.active:1-r.who);};
+  $('miss3No').onclick=()=>{st.m3=false;render();};
+  $('rsbBtn').onclick=()=>{st.rsb=true;$('tieBox').hidden=true;render();};
+  $('rsbCancel').onclick=()=>{st.rsb=false;render();};
+  const openD=id=>{const d=$(id);try{d.showModal();}catch(e){d.setAttribute('open','');}};
+  $('openLogs').onclick=()=>openD('dlgLogs');$('openStats').onclick=()=>{renderStats();openD('dlgStats');};
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+  document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
+  const mbUpd=()=>{const r=document.querySelector('.players').getBoundingClientRect();$('miniBar').classList.toggle('show',r.height>0&&r.bottom<0&&!ovIsOpen());};window.addEventListener('scroll',mbUpd,{passive:true});window.addEventListener('resize',mbUpd);setInterval(mbUpd,500);
+  let wl=null;const wake=async()=>{try{if(navigator.wakeLock&&!wl&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});}}catch(e){}};
+  document.addEventListener('pointerdown',wake,{once:true});document.addEventListener('visibilitychange',wake);
+  document.addEventListener('click',e=>{if(e.target.closest('.ball,.foul,.xrow .btn,#endBreak'))try{navigator.vibrate&&navigator.vibrate(12);}catch(x){}});
+  setInterval(()=>{if(st){tick();$('frameno').textContent=frameLabel();}},1000);
   document.querySelectorAll('.foul').forEach(b=>b.onclick=()=>foul(b.dataset.f));
+  $('fbBtn').onclick=freeBall;
+  $('safeBtn').onclick=()=>endBreakAs('safe');
+  $('touchBtn').onclick=()=>{logIt(tx('srcTouch'),tx('touchLog')+st.names[st.active]+tx('touchNote'));render();};
   $('tblMinus').onclick=()=>{if(st.pos<MAXPOS){st.pos++;render();}};
   $('tblPlus').onclick=()=>{if(st.pos>0){st.pos--;render();}};
   $('undo').onclick=()=>{
     if(st.brk&&st.brk.steps.length){const x=st.brk.steps.pop();st.scores[st.brk.p]-=x.v;st.pos=x.prev;if(!st.brk.steps.length)st.brk=null;render();return;}
     const e=st.entries.pop();
-    if(e){st.scores[e.p]-=e.v;if(typeof e.prev==='number')st.pos=e.prev;logIt(tx('srcUndo'),`${tx('removed')}${st.names[e.p]} +${e.v}`);render();}
+    if(e){st.scores[e.p]-=e.v;if(typeof e.prev==='number')st.pos=e.prev;st.pend=null;st.m3=false;if(e.kind)st.active=e.p;else if(e.foul)st.active=1-e.p;logIt(tx('srcUndo'),`${tx('removed')}${st.names[e.p]} ${e.kind?tx('k'+e.kind):'+'+e.v}`);render();}
     else if(st.frames.length&&st.scores[0]===0&&st.scores[1]===0){const f=st.frames.pop();st.scores=f.scores;render();}
   };
   $('next').onclick=()=>{
@@ -742,7 +949,7 @@ function start(seed){
 }
 
 /* ---- Voice control ---- */
-const WORDS={nula:0,jedan:1,jedna:1,jednu:1,jedno:1,dva:2,dvije:2,tri:3,cetiri:4,pet:5,sest:6,sedam:7,osam:8,devet:9,deset:10,jedanaest:11,dvanaest:12,trinaest:13,cetrnaest:14,petnaest:15,sesnaest:16,sedamnaest:17,osamnaest:18,devetnaest:19,dvadeset:20,trideset:30,cetrdeset:40,pedeset:50,sezdeset:60,sedamdeset:70,osamdeset:80,devedeset:90,sto:100,zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+const WORDS={nul:0,een:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,dertien:13,veertien:14,vijftien:15,zestien:16,zeventien:17,achttien:18,negentien:19,twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90,honderd:100,nula:0,jedan:1,jedna:1,jednu:1,jedno:1,dva:2,dvije:2,tri:3,cetiri:4,pet:5,sest:6,sedam:7,osam:8,devet:9,deset:10,jedanaest:11,dvanaest:12,trinaest:13,cetrnaest:14,petnaest:15,sesnaest:16,sedamnaest:17,osamnaest:18,devetnaest:19,dvadeset:20,trideset:30,cetrdeset:40,pedeset:50,sezdeset:60,sedamdeset:70,osamdeset:80,devedeset:90,sto:100,zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
 function wordsToNumber(tokens){
   let total=0,cur=0,seen=false;
   for(const t of tokens){
@@ -757,8 +964,8 @@ function norm(s){return s.toLowerCase().replace(/đ/g,'d').normalize('NFD').repl
 function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
 const skel=w=>w[0]+w.slice(1).replace(/[aeiouyh]/g,'').replace(/b/g,'p').replace(/v|w/g,'f').replace(/t/g,'d');
-const BALLV={crvenoj:1,zutoj:2,zelenoj:3,smedoj:4,plavoj:5,rozoj:6,crnoj:7,crvena:1,crvenu:1,crvene:1,crvenih:1,crveni:1,zuta:2,zutu:2,zuti:2,zelena:3,zelenu:3,zeleni:3,smeda:4,smedu:4,smedi:4,plava:5,plavu:5,plavi:5,roza:6,rozu:6,ruzicasta:6,ruzicastu:6,crna:7,crnu:7,crni:7,red:1,reds:1,yellow:2,green:3,brown:4,blue:5,pink:6,black:7};
-const FOULW=/^(faula|faulirao|faulira|prekrsaj|promasaj|promasio|foul|fouls|fouled|fowl|fowls|foal|fol|faul|faule|fall|falls|fail|fault|faults|miss|missed|mis)$/;
+const BALLV={rood:1,rode:1,geel:2,gele:2,groen:3,groene:3,bruin:4,bruine:4,blauw:5,blauwe:5,roze:6,zwart:7,zwarte:7,crvenoj:1,zutoj:2,zelenoj:3,smedoj:4,plavoj:5,rozoj:6,crnoj:7,crvena:1,crvenu:1,crvene:1,crvenih:1,crveni:1,zuta:2,zutu:2,zuti:2,zelena:3,zelenu:3,zeleni:3,smeda:4,smedu:4,smedi:4,plava:5,plavu:5,plavi:5,roza:6,rozu:6,ruzicasta:6,ruzicastu:6,crna:7,crnu:7,crni:7,red:1,reds:1,yellow:2,green:3,brown:4,blue:5,pink:6,black:7};
+const FOULW=/^(fout|fouten|overtreding|misser|gemist|faula|faulirao|faulira|prekrsaj|promasaj|promasio|foul|fouls|fouled|fowl|fowls|foal|fol|faul|faule|fall|falls|fail|fault|faults|miss|missed|mis)$/;
 const RESERVED=new Set(['je','i','dao','dobio','ubacio','pogodio','ubacuje','bodova','boda','bod','poena','poen','na','za','sa','plus','minus','frejm','partija','partiju','okvir','sljedeci','sljedeca','novi','nova','iduci','iduca','ponisti','vrati','and','plus','put','puts','potted','pot','pots','scored','scores','score','points','point','the','a','an','on','in','of','for','with','then','foul','miss','undo','next','frame','new','end']);
 function matchPlayer(w){
   if(w.length<3||RESERVED.has(w)||w in BALLV||w in WORDS||/^\d+$/.test(w)) return null;
@@ -776,14 +983,31 @@ function matchPlayer(w){
 /* Parse everything heard so far into commands. Returns {cmds, rest} where rest is an unfinished tail to keep. */
 function parseAll(text){
   let t=norm(text).replace(/[^a-z0-9\s-]/g,' ').replace(/-/g,' ').replace(/\bthe mir\b/g,'damir');
-  if(/\bundo\b|\bponisti\b|\bvrati\b/.test(t)) return {cmds:[{kind:'undo'}],rest:''};
-  if(/\b(next|new|end) frame\b|\b(sljedeci|sljedeca|novi|nova|iduci|iduca|kraj) (frame|frejm|okvir|partija|partiju|partije)\b/.test(t)) return {cmds:[{kind:'next'}],rest:''};
+  t=t.replace(/\b(een|twee|drie|vier|vijf|zes|zeven|acht|negen)en(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)\b/g,(m,a,b)=>String(WORDS[a]+WORDS[b]));
+  const who=()=>{for(const w of t.split(/\s+/)){const p=matchPlayer(w);if(p!==null)return p;}return null;};
+  const one=(kind,extra)=>({cmds:[{kind,p:who(),...(extra||{})}],rest:''});
+  if(/\b(vrati|vratite|vratiti) (kugle|kugli)\b|\breplace (the )?balls\b|\bput (the )?balls back\b|\breplace\b|\bballen (terug|terugleggen|terugzetten)\b|\bterugleggen\b/.test(t)) return one('replace');
+  if(/\b(igra|igraj|igrati|neka igra) (ponovno|opet|jos jednom)\b|\b(ponovno|opet) (igra|igraj)\b|\bplay again\b|\bagain\b|\b(opnieuw spelen|speel opnieuw|nog een keer|nog eens)\b/.test(t)) return one('again');
+  if(/\b(ja igram|igram ja|igram|nastavljam|ja nastavljam)\b|\bplay on\b|\bi (ll|will) play\b|\b(ik speel|speel door|ik ga)\b/.test(t)&&st.pend) return one('opp');
+  if(/\b(ponovno postavljena|ponovljena|postavljena) crna\b|\bre ?spotted black\b|\brespot(ted)? (the )?black\b|\b(zwart opnieuw|zwarte opnieuw|opnieuw geplaatste zwart(e)?|herplaatste zwart(e)?)\b/.test(t)) return one('rsb');
+  if(st.m3&&/\b(dodijeli|daj|award|geef|toekennen)\b.*\bframe\b|\bframe (za|to|voor|toekennen)\b/.test(t)) return one('m3yes');
+  if(st.m3&&/\b(nastavi|nastavljamo|continue|doorgaan|verder)\b/.test(t)) return one('m3no');
+  if(/\b(slobodna|slobodnu|slobodne) (kugla|kuglu|kugle)\b|\bfree ball\b|\bfreeball\b|\bvrije bal\b/.test(t)) return one('freeball');
+  if(/\b(sigurnosni|sigurnosna|sigurnosnu|sigurnosno|safety|safe|veilig|veilige)\b/.test(t)) return one('safe');
+  if(/\b(dodirna|dodirnu|dodirne) (kugla|kuglu|kugle)\b|\btouching( ball)?\b|\b(rakende bal|raakbal|raakt)\b/.test(t)) return one('touch');
+  if(/\b(kraj|gotov|zavrsi|zavrsio) (breaka|break|brejka)\b|\bend (the )?break\b|\bbreak over\b|\b(einde break|break voorbij|einde van de break)\b/.test(t)) return one('endbreak');
+  if(/\b(statistika|statistiku|stats|statistics|statistieken|statistiek)\b/.test(t)) return one('stats');
+  if(/\b(logovi|logove|log|logs|zapisnik|logboek)\b/.test(t)) return one('logs');
+  if(/\b(zatvori|close|sluit|sluiten)\b/.test(t)&&document.querySelector('dialog[open]')) return one('closedlg');
+  const fmSaid=/\b(faula|faulirao|faulira|prekrsaj|foul|fouled|fowl|faul|fault|fall|fout|overtreding)\b/.test(t)&&/\b(promasaj|promasio|miss|missed|mis|misser|gemist)\b/.test(t);
+  if(/\bundo\b|\bponisti\b|\bvrati\b|\bongedaan\b|\bherstel\b/.test(t)) return {cmds:[{kind:'undo'}],rest:''};
+  if(/\b(next|new|end) frame\b|\b(volgend|volgende|nieuw|nieuwe|einde) frame\b|\b(sljedeci|sljedeca|novi|nova|iduci|iduca|kraj) (frame|frejm|okvir|partija|partiju|partije)\b/.test(t)) return {cmds:[{kind:'next'}],rest:''};
   const toks=t.split(/\s+/).filter(Boolean);
   // tokens -> items
   const items=[];
   for(let i=0;i<toks.length;i++){
     const w=toks[i];
-    if(/^(ja|me|mene|meni|myself)$/.test(w)||(w==='i'&&i===0)){items.push({k:'player',p:st.active,at:i});continue;}
+    if(/^(ja|me|mene|meni|myself|ik|mij)$/.test(w)||(w==='i'&&i===0)){items.push({k:'player',p:st.active,at:i});continue;}
     if(/^\d{1,3}$/.test(w)){items.push({k:'num',v:Number(w),at:i});continue;}
     if(w in WORDS){let j=i;while(j<toks.length&&(toks[j] in WORDS||(toks[j]==='hundred')))j++;
       items.push({k:'num',v:wordsToNumber(toks.slice(i,j)),at:i});i=j-1;continue;}
@@ -796,7 +1020,7 @@ function parseAll(text){
   const flush=()=>{
     if(!seg) return;
     if(seg.p===null&&!seg.foul&&seg.total>0){cmds.push({kind:'noname',v:seg.total});seg=null;return;}
-    if(seg.foul){cmds.push({kind:'foul',by:seg.p??st.active,v:seg.ballMax||seg.total||4});}
+    if(seg.foul){cmds.push({kind:'foul',by:seg.p??st.active,v:seg.ballMax||seg.total||4,fm:fmSaid});}
     else if(seg.total>0) cmds.push({kind:'add',player:seg.p??st.active,v:seg.total,reds:seg.reds});
     else return; // nothing to record yet
     seg=null;
@@ -824,30 +1048,8 @@ function parseAll(text){
   return {cmds,rest};
 }
 let dict=null;
-/* Standalone: voice through the browser's own speech recognition */
-function webSpeech(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR) return null;
-  let rec=null,on=false,want=false;const h={p:[],f:[],s:[]};
-  const emit=(k,v)=>h[k].forEach(fn=>fn(v));
-  function make(){
-    rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang=(LANG==='en'?'en-GB':'hr-HR');
-    rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)emit('f',{text:' '+r[0].transcript.trim()});else interim+=r[0].transcript;}emit('p',{text:interim});};
-    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;on=false;emit('s',{state:'idle',reason:'not_granted'});}};
-    rec.onend=()=>{if(want){try{rec.start();return;}catch(_){}}if(on){on=false;emit('s',{state:'idle',reason:'stopped'});}};
-  }
-  return {
-    start(){return new Promise((res,rej)=>{if(on){res();return;}want=true;make();emit('s',{state:'starting'});
-      rec.onstart=()=>{on=true;emit('s',{state:'listening'});res();};
-      const oe=rec.onerror;rec.onerror=e=>{oe(e);if(!on)rej({code:e.error==='not-allowed'?'not_granted':'upstream_error'});};
-      try{rec.start();}catch(err){rej({code:'upstream_error'});}});},
-    stop(){want=false;if(rec)try{rec.stop();}catch(_){}return Promise.resolve();},
-    active:()=>on,
-    onPartial:fn=>{h.p.push(fn);return()=>{};},onFinal:fn=>{h.f.push(fn);return()=>{};},onState:fn=>{h.s.push(fn);return()=>{};}
-  };
-}
 async function setupVoice(){
-  const d=webSpeech();
+  const d=await window.claude?.use?.('dictation');
   if(!d) return;
   dict=d;
   $('voiceRow').hidden=false;
@@ -876,7 +1078,18 @@ async function setupVoice(){
       if(c.kind==='undo'){$('undo').click();done.push(tx('vUndone'));}
       else if(c.kind==='next'){$('next').click();done.push(tx('vNext'));}
       else if(c.kind==='noname'){logIt(tx('srcVoice'),tx('vNoName'),heardNow,true);render();done.push(tx('vNoNameSay',st.names[0],st.names[1],c.v||16));}
-      else if(c.kind==='foul'){const r=foul(c.v,c.by,{src:tx('srcVoice'),heard:heardNow});done.push(tx('vFoul',st.names[c.by],st.names[r.to],r.v));}
+      else if(['replace','again','opp','rsb','m3yes','m3no','freeball','safe','touch','endbreak','stats','logs','closedlg'].includes(c.kind)){
+        const B={replace:'fbReplace',again:'fbAgain',opp:'fbOpp',rsb:'rsbBtn',m3yes:'miss3Yes',m3no:'miss3No',freeball:'fbBtn',safe:'safeBtn',touch:'touchBtn',endbreak:'endBreak',stats:'openStats',logs:'openLogs'};
+        if(c.kind==='closedlg'){document.querySelectorAll('dialog[open]').forEach(d=>d.close());done.push(tx('closeDlg'));continue;}
+        if(c.kind==='rsb'&&st.scores[0]!==st.scores[1]){done.push(tx('vRsbNo'));continue;}
+        if(['freeball','safe','touch','endbreak'].includes(c.kind)&&c.p!==null&&c.p!==undefined&&!(c.kind==='endbreak'&&st.brk)){if(st.brk&&st.brk.p!==c.p)commitBreak();st.active=c.p;}
+        const el=$(B[c.kind]);
+        const box=c.kind==='replace'||c.kind==='again'||c.kind==='opp'?$('foulBox'):(c.kind==='m3yes'||c.kind==='m3no')?$('miss3Box'):null;
+        if(box&&box.hidden||el.hidden&&!box||el.disabled){done.push(tx('vNotNow'));continue;}
+        const label=el.textContent;el.click();done.push(label);
+        if(c.kind!=='stats'&&c.kind!=='logs'){const f=st.flog&&st.flog[st.flog.length-1];if(f&&!f.heard)f.heard=heardNow;render();}
+      }
+      else if(c.kind==='foul'){if(c.fm)st.fmArm=true;const r=foul(c.v,c.by,{src:tx('srcVoice'),heard:heardNow});done.push(tx('vFoul',st.names[c.by],st.names[r.to],r.v));}
       else{st.active=c.player;add(c.v,false,{src:tx('srcVoice'),heard:heardNow});if(c.reds&&st.pos<15){st.pos=Math.min(15,st.pos+c.reds);render();}done.push(`${st.names[c.player]} +${c.v}`);}
     }
     if(done.length){say(tx('vHeard')+heardNow+' → '+done.join(', '),true);buf=rest;}
@@ -885,7 +1098,7 @@ async function setupVoice(){
   mic.onclick=()=>{
     if(d.active()){d.stop();return;}
     buf='';
-    d.start(LANG==='en'?{language:'en'}:undefined).catch(e=>{
+    d.start(LANG==='hr'?undefined:{language:LANG}).catch(e=>{
       if(e?.code==='not_granted') say(tx('micDenied'));
       else if(e?.code==='unavailable') $('voiceRow').hidden=true;
       else if(e?.code!=='stopped') say(tx('voiceFail'));
@@ -896,5 +1109,4 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 
 </script>
 
-</body>
-</html>
+</body></html>
