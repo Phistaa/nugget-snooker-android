@@ -1,4 +1,6 @@
-<!doctype html><html><head>
+<!doctype html>
+<html lang="hr">
+<head>
 <script>/* Android app: Web Speech API on top of Android's own speech recognizer (WebView has none). */
 (function(){
   if(!window.AndroidSpeech)return;  // WebView may define a non-working SpeechRecognition; replace it
@@ -21,38 +23,14 @@
   };
   window.SpeechRecognition=window.webkitSpeechRecognition=SR;
 })();
-</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
-/* Android app: larger screens (Samsung tablets). Phone layout is unchanged. */
-@media (min-width:700px) and (min-height:600px){
-  html{font-size:18px}
-  .wrap{max-width:680px}
-}
-/* Tablet landscape: scoreboard on the left, points pad on the right. */
-@media (min-width:1000px) and (orientation:landscape){
-  .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:28px;row-gap:16px;align-items:start}
-  .wrap>*{grid-column:1/-1}
-  .wrap>.tables,.wrap>.names,.wrap>.players,.wrap>.lead,.wrap>.table,.wrap>#needs{grid-column:1}
-  .wrap>section.pad[data-ta="addPoints"]{grid-column:2;grid-row:auto/span 6}
-  .bg .club{width:min(70vw,820px)}
-}
-/* Big tablets: tools/tablet.js sets --z from the screen size. */
-.wrap,.voice{zoom:var(--z,1)}
-.voice{max-width:calc((100vw - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / var(--z,1))}
-</style>
-<script>/* Android app: scale the whole layout up on big tablets (e.g. Galaxy Tab Ultra, ~2000 CSS px wide)
-   so the scoreboard fills the screen instead of sitting small in the middle. Phones stay at 1. */
-(function(){
-  function fit(){
-    var w=innerWidth,h=innerHeight,z;
-    if(w>=1000&&w>h) z=Math.min(w/1300,h/640);   // landscape: two columns, ~1240px design width
-    else z=Math.min(w/720,h/1100);               // portrait: one column, 680px design width
-    z=Math.max(1,Math.min(z,2));
-    document.documentElement.style.setProperty('--z',z.toFixed(3));
-  }
-  fit();addEventListener('resize',fit);
-})();
 </script>
-</head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a2c20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nugget Semafor">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Nugget Snooker Semafor</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts.css">
@@ -133,6 +111,12 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.5r
 .flog .src{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--chalk)}
 .flog .src.miss{color:#ff8a8a}
 .flog .said{font-size:.8rem;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.flog li.undone .txt,.flog li.undone .sc,.flog li.undone .lg-balls{text-decoration:line-through;opacity:.55}
+.flog .ud{font-size:.75rem;color:#ffb36b}
+.flog li.isundo{border-left:3px solid #ffb36b}
+.flog li.isundo .src{color:#ffb36b}
+.flog li.fend{background:rgba(79,163,217,.16);border:1px solid var(--chalk)}
+.flog li.fend .src{color:var(--ivory)}
 .flog .sc{font-family:var(--display);font-size:1rem;white-space:nowrap;padding-top:2px}
 .hist{font-size:.82rem;color:var(--muted);min-height:1.2em}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -235,6 +219,11 @@ button,.ball,.btn,.step,.player{touch-action:manipulation;-webkit-tap-highlight-
 .dlg::backdrop{background:rgba(0,0,0,.65)}
 .dlg-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#0c3222;border-bottom:1px solid var(--cushion);font-family:var(--display);font-size:1.3rem;text-transform:uppercase;letter-spacing:.05em}
 .dlg .log{padding:12px 16px}
+.dlg-acts{display:flex;gap:8px;align-items:center;min-width:0}
+.lundo{background:#ffb36b;color:#2a1608;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lundo:disabled{opacity:.4}
+.flog li.nextundo{outline:2px dashed #ffb36b;outline-offset:-2px}
+.flog .nu{font-size:.72rem;font-weight:700;color:#ffb36b;text-transform:uppercase;letter-spacing:.05em}
 .dlg-x{min-height:44px;padding:8px 14px;font-family:var(--body);font-size:.9rem;text-transform:none;letter-spacing:0}
 .mini-bar{position:fixed;z-index:25;top:0;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 6px;background:rgba(8,36,24,.96);border-bottom:2px solid var(--wood);font-variant-numeric:tabular-nums;transform:translateY(-110%);transition:transform .2s}
 .mini-bar.show{transform:none}
@@ -255,6 +244,39 @@ button,.ball,.btn,.step,.player{touch-action:manipulation;-webkit-tap-highlight-
 }
 </style>
 
+<style>
+/* Android app: larger screens (Samsung tablets). Phone layout is unchanged. */
+@media (min-width:700px) and (min-height:600px){
+  html{font-size:18px}
+  .wrap{max-width:680px}
+}
+/* Tablet landscape: scoreboard on the left, points pad on the right. */
+@media (min-width:1000px) and (orientation:landscape){
+  .wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:28px;row-gap:16px;align-items:start}
+  .wrap>*{grid-column:1/-1}
+  .wrap>.tables,.wrap>.names,.wrap>.players,.wrap>.lead,.wrap>.table,.wrap>#needs{grid-column:1}
+  .wrap>section.pad[data-ta="addPoints"]{grid-column:2;grid-row:auto/span 6}
+  .bg .club{width:min(70vw,820px)}
+}
+/* Big tablets: tools/tablet.js sets --z from the screen size. */
+.wrap,.voice{zoom:var(--z,1)}
+.voice{max-width:calc((100vw - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / var(--z,1))}
+</style>
+<script>/* Android app: scale the whole layout up on big tablets (e.g. Galaxy Tab Ultra, ~2000 CSS px wide)
+   so the scoreboard fills the screen instead of sitting small in the middle. Phones stay at 1. */
+(function(){
+  function fit(){
+    var w=innerWidth,h=innerHeight,z;
+    if(w>=1000&&w>h) z=Math.min(w/1300,h/640);   // landscape: two columns, ~1240px design width
+    else z=Math.min(w/720,h/1100);               // portrait: one column, 680px design width
+    z=Math.max(1,Math.min(z,2));
+    document.documentElement.style.setProperty('--z',z.toFixed(3));
+  }
+  fit();addEventListener('resize',fit);
+})();
+</script>
+</head>
+<body>
 <div class="bg" aria-hidden="true">
   <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
     <defs>
@@ -366,7 +388,7 @@ button,.ball,.btn,.step,.player{touch-action:manipulation;-webkit-tap-highlight-
     </div>
     <div class="hist" id="hist"></div>
     <div class="row">
-      <button class="btn ghost" id="undo" data-t="undoLast">Poništi zadnje</button>
+      <button class="btn ghost" id="undo" data-t="undoLast" hidden>Poništi zadnje</button>
       <button class="btn wood" id="next" data-t="nextFrame">Sljedeći frame</button>
     </div>
   </section>
@@ -399,7 +421,7 @@ button,.ball,.btn,.step,.player{touch-action:manipulation;-webkit-tap-highlight-
   </div>
 
   <dialog class="dlg" id="dlgLogs" aria-labelledby="dlgLogsT">
-  <div class="dlg-h"><b id="dlgLogsT" data-t="openLogs">Logovi</b><button class="btn ghost dlg-x" type="button" data-close="dlgLogs" data-t="closeDlg">Zatvori</button></div>
+  <div class="dlg-h"><b id="dlgLogsT" data-t="openLogs">Logovi</b><span class="dlg-acts"><button class="btn dlg-x lundo" type="button" id="logUndo">Poništi</button><button class="btn ghost dlg-x" type="button" data-close="dlgLogs" data-t="closeDlg">Zatvori</button></span></div>
   <section class="log flog">
     <h2 data-t="thisFrame">Ovaj frame</h2>
     <ol id="flog"></ol>
@@ -440,7 +462,7 @@ button,.ball,.btn,.step,.player{touch-action:manipulation;-webkit-tap-highlight-
 <div class="mini-bar" id="miniBar" aria-hidden="true"><span id="mbN0"></span><b id="mbS0"></b><span class="mb-f" id="mbF"></span><b id="mbS1"></b><span id="mbN1"></span></div>
 <div class="voice" id="voiceRow" hidden>
   <button class="mic" id="mic" type="button" aria-pressed="false" aria-label="Glas">🎤</button>
-  <span class="heard" id="heard" data-t="voiceHint">Dodirni 🎤 i reci ime i bodove, npr. "Marko 15", "Marko crvena i crna", "Marko faul", "Sljedeći frame" ili "Poništi"</span>
+  <span class="heard" id="heard" data-t="voiceHint">Dodirni 🎤 i reci ime i bodove, npr. "Marko 15", "Marko crvena i crna", "Marko faul" ili "Sljedeći frame"</span>
 </div>
 <script>
 const KEY='club-snooker-v1',KEY2='club-snooker-tables-v1';
@@ -458,19 +480,19 @@ hr:{title:'Nugget Snooker Semafor',pinLogin:'Admin prijava',pinSet:'Postavi admi
  pointsFor:'Bodovi za',tapToSwitch:'dodirni ime za promjenu',endBreak:'Kraj breaka ⇄',amountPh:'Bodovi, npr. 16',amountAria:'Postignuti bodovi',add:'Dodaj',
  ball1:'Crvena, 1 bod',ball2:'Žuta, 2 boda',ball3:'Zelena, 3 boda',ball4:'Smeđa, 4 boda',ball5:'Plava, 5 bodova',ball6:'Roza, 6 bodova',ball7:'Crna, 7 bodova',
  foulLbl:'Faul:',pointsTo:'bodovi za',foul4btn:'Faul 4',foul4:'Faul ili promašaj, 4 boda protivniku',foul5:'Faul na plavoj, 5 bodova protivniku',foul6:'Faul na roza, 6 bodova protivniku',foul7:'Faul na crnoj, 7 bodova protivniku',
- undoLast:'Poništi zadnje',nextFrame:'Sljedeći frame',tieQ:'Rezultat je izjednačen. Tko je dobio frame?',thisFrame:'Ovaj frame',
- flogEmpty:'Ovdje će se prikazati svaki bod, faul i poništavanje u ovom frameu, uz ono što je glas čuo.',framesPlayed:'Odigrani frameovi',logEmpty:'Još nema završenih frameova. Na kraju svakog framea pritisni Sljedeći frame.',
+ undoLast:'Poništi zadnje',nextFrame:'Sljedeći frame',tieQ:'Rezultat je izjednačen. Tko je dobio frame?',thisFrame:'Log stola',
+ flogEmpty:'Ovdje se redom bilježi svaki upis, faul, kraj framea i poništavanje na ovom stolu, s vremenom i onim što je glas čuo. Ništa se ne briše.',framesPlayed:'Odigrani frameovi',logEmpty:'Još nema završenih frameova. Na kraju svakog framea pritisni Sljedeći frame.',
  settings:'Postavke',match:'Meč',newMatch:'Novi meč',closeTable:'Zatvori stol',close:'Zatvori',keep:'Zadrži',resetQ:'Obrisati sve bodove, frameove i imena igrača?',clear:'Obriši',
- voiceHint:'Dodirni 🎤 i reci npr. "Marko 15", "Marko crvena i crna", "Marko faul 5", "Marko faul i promašaj", "Vrati kugle", "Igra ponovno", "Slobodna kugla", "Sigurnosni", "Kraj breaka", "Dodirna kugla", "Ponovno postavljena crna", "Statistika", "Sljedeći frame" ili "Poništi"',
+ voiceHint:'Dodirni 🎤 i reci npr. "Marko 15", "Marko crvena i crna", "Marko faul 5", "Marko faul i promašaj", "Vrati kugle", "Igra ponovno", "Slobodna kugla", "Sigurnosni", "Kraj breaka", "Dodirna kugla", "Ponovno postavljena crna", "Statistika" ili "Sljedeći frame"',
  player:n=>'Igrač '+n,table:n=>'Stol '+n,noPlayers:'Igrači nisu upisani',redsOn:r=>'Crvenih na stolu: '+r,onColour:c=>'Na redu: '+c+' (boje)',onColourShort:c=>'Na redu: '+c,cleared:'Stol je očišćen',
  cn:['Žuta','Zelena','Smeđa','Plava','Roza','Crna'],
  behind:(n,g,R)=>`${n} zaostaje ${g}, na stolu je još ${R}`,needAll:(n,R)=>`${n} treba svih ${R} preostalih za izjednačenje (ponovno postavljena crna)`,
  needSnk:(n,s,g,R)=>`${n} treba ${s} snooker${s>1?'a':''} (zaostaje ${g}, na stolu ${R})`,
  reds:r=>r+' crv.',left:R=>'još '+R,free:'slobodan',inPlay:n=>n+' u igri',kTables:'Stolovi',kFrames:'Odigrani frameovi',kFramesSub:'ukupno na svim stolovima',kPoints:'Ukupno bodova',kPointsSub:'svi stolovi',kBest:'Najveći break',kNone:'još nema',
  atTable:'Za stolom',level:'Izjednačeno',leads:(n,d)=>`${n} vodi za ${d}`,remain:R=>'Preostalo bodova: '+R,foulTag:' (faul)',last:'Zadnje: ',winner:'Pobjednik: ',heardQ:h=>'Čuto: "'+h+'"',
- bestBreak:(f,m)=>`Najbolji break ${f} · meč ${m}`,srcBall:'Kugla',srcTyped:'Upisano',srcVoice:'Glas',srcFoulBtn:'Tipka faul',srcUndo:'Poništeno',removed:'Uklonjeno: ',foulLog:'Faul: ',fmArm:'Faul i promašaj: isključeno',fmOn:'Faul i promašaj: UKLJUČENO (za sljedeći faul)',foulQ:(o,t)=>`Faul: ${o}. Što ${t} bira?`,fmQ:(o,t)=>`Faul i promašaj: ${o}. Što ${t} bira?`,plays:n=>`${n} igra`,again:n=>`${n} igra ponovno`,replace:n=>`Vrati kugle – ${n} ponovno`,logAgain:(t,o)=>`${t} traži da ${o} igra ponovno`,logReplace:o=>`Kugle vraćene, ${o} igra ponovno`,fmTag:' (faul i promašaj)',miss2:n=>`Upozorenje: ${n} ima 2 promašaja zaredom. Treći promašaj znači izgubljen frame (ako je igrač mogao pogoditi kuglu punim pogotkom).`,miss3Q:(n,o)=>`${n}: treći promašaj zaredom. Dodijeliti frame igraču ${o}?`,miss3Yes:o=>`Frame za ${o}`,miss3No:'Nastavi frame',rsbBtn:'Ponovno postavljena crna',rsbOn:'Ponovno postavljena crna: igrač koji potopi crnu dobiva frame, a faul daje frame protivniku.',srcRsb:'Ponovno postavljena crna',rsbWin:n=>`${n} dobiva frame na ponovno postavljenoj crnoj`,srcMiss:'Promašaj',kmiss:'promašaj',ksafe:'sigurnosni',matchStats:'Statistika meča',stPots:'Potopljene kugle',stPct:'Uspješnost pota',stFouls:'Faulovi',stFm:'Faul i promašaj',stSaf:'Sigurnosni udarci',stB50:'Breakovi 50–99',stC100:'Centuryji (100+)',stShot:'Prosječno vrijeme udarca',stTable:'Vrijeme za stolom',fTime:'Trajanje',kFouls:'Faulovi',kFoulsSub:n=>`od toga faul i promašaj: ${n}`,kBig:'Breakovi 50+',kBigSub:n=>`centuryja: ${n}`,kAvgF:'Prosječni frame',kAvgFSub:t=>`najduži ${t}`,kPct:'Uspješnost pota',kPctSub:'svi igrači',ovPlayers:'Statistika igrača',ovFrames:'Odigrani frameovi (svi stolovi)',cPl:'Igrač',cT:'Stol',cFr:'Fr.',cPts:'Bod.',cPot:'Pot',cPct:'Uspj.',cF:'Faul',cFm:'F+P',cSaf:'Sig.',cMax:'Max',cTime:'Vrijeme',cScore:'Rezultat',cWin:'Pobjednik',cDur:'Trajanje',ovNoFrames:'Još nema odigranih frameova.',ovNote:'Prikazani su stolovi s ovog uređaja.',vNotNow:'to sada nije moguće',vRsbNo:'ponovno postavljena crna samo kad je rezultat izjednačen',openLogs:'Logovi',openStats:'Statistika',closeDlg:'Zatvori',freeBall:v=>`Slobodna kugla +${v}`,fbNone:'Slobodna kugla',safety:'Sigurnosni ⇄',touch:'Dodirna kugla',fbHint:'Slobodna kugla: nakon faula, kad je igrač snookeriran. Vrijedi kao kugla koju igra.',srcFb:'Slobodna kugla',srcSafety:'Sigurnosni',srcTouch:'Dodirna kugla',touchLog:'Dodirna kugla: ',touchNote:' (pomak dodirne kugle = faul, min. 4)',safetyLog:'Sigurnosni udarac: ',
+ bestBreak:(f,m)=>`Najbolji break ${f} · meč ${m}`,srcBall:'Kugla',srcTyped:'Upisano',srcVoice:'Glas',srcFoulBtn:'Tipka faul',srcUndo:'Poništeno',removed:'Uklonjeno: ',srcFrame:'Kraj framea',frameEnd:(n,w,a,b)=>`Frame ${n} završen · pobjednik ${w} (${a}:${b})`,frameBack:n=>`Vraćen frame ${n} (kraj framea poništen)`,ballBack:(n,v)=>`Uklonjena kugla iz breaka: ${n} −${v}`,undoneAt:t=>`Poništeno u ${t}`,entered:t=>` (upisano u ${t})`,undoWhat:x=>'Poništi: '+x,nextUndo:'▶ sljedeće za poništavanje',brkOpen:'Break u tijeku (još nije upisan)',frameWord:'frame ',ballWord:' (kugla)',foulLog:'Faul: ',fmArm:'Faul i promašaj: isključeno',fmOn:'Faul i promašaj: UKLJUČENO (za sljedeći faul)',foulQ:(o,t)=>`Faul: ${o}. Što ${t} bira?`,fmQ:(o,t)=>`Faul i promašaj: ${o}. Što ${t} bira?`,plays:n=>`${n} igra`,again:n=>`${n} igra ponovno`,replace:n=>`Vrati kugle – ${n} ponovno`,logAgain:(t,o)=>`${t} traži da ${o} igra ponovno`,logReplace:o=>`Kugle vraćene, ${o} igra ponovno`,fmTag:' (faul i promašaj)',miss2:n=>`Upozorenje: ${n} ima 2 promašaja zaredom. Treći promašaj znači izgubljen frame (ako je igrač mogao pogoditi kuglu punim pogotkom).`,miss3Q:(n,o)=>`${n}: treći promašaj zaredom. Dodijeliti frame igraču ${o}?`,miss3Yes:o=>`Frame za ${o}`,miss3No:'Nastavi frame',rsbBtn:'Ponovno postavljena crna',rsbOn:'Ponovno postavljena crna: igrač koji potopi crnu dobiva frame, a faul daje frame protivniku.',srcRsb:'Ponovno postavljena crna',rsbWin:n=>`${n} dobiva frame na ponovno postavljenoj crnoj`,srcMiss:'Promašaj',kmiss:'promašaj',ksafe:'sigurnosni',matchStats:'Statistika meča',stPots:'Potopljene kugle',stPct:'Uspješnost pota',stFouls:'Faulovi',stFm:'Faul i promašaj',stSaf:'Sigurnosni udarci',stB50:'Breakovi 50–99',stC100:'Centuryji (100+)',stShot:'Prosječno vrijeme udarca',stTable:'Vrijeme za stolom',fTime:'Trajanje',kFouls:'Faulovi',kFoulsSub:n=>`od toga faul i promašaj: ${n}`,kBig:'Breakovi 50+',kBigSub:n=>`centuryja: ${n}`,kAvgF:'Prosječni frame',kAvgFSub:t=>`najduži ${t}`,kPct:'Uspješnost pota',kPctSub:'svi igrači',ovPlayers:'Statistika igrača',ovFrames:'Odigrani frameovi (svi stolovi)',cPl:'Igrač',cT:'Stol',cFr:'Fr.',cPts:'Bod.',cPot:'Pot',cPct:'Uspj.',cF:'Faul',cFm:'F+P',cSaf:'Sig.',cMax:'Max',cTime:'Vrijeme',cScore:'Rezultat',cWin:'Pobjednik',cDur:'Trajanje',ovNoFrames:'Još nema odigranih frameova.',ovNote:'Prikazani su stolovi s ovog uređaja.',vNotNow:'to sada nije moguće',vRsbNo:'ponovno postavljena crna samo kad je rezultat izjednačen',openLogs:'Logovi',openStats:'Statistika',closeDlg:'Zatvori',freeBall:v=>`Slobodna kugla +${v}`,fbNone:'Slobodna kugla',safety:'Sigurnosni ⇄',touch:'Dodirna kugla',fbHint:'Slobodna kugla: nakon faula, kad je igrač snookeriran. Vrijedi kao kugla koju igra.',srcFb:'Slobodna kugla',srcSafety:'Sigurnosni',srcTouch:'Dodirna kugla',touchLog:'Dodirna kugla: ',touchNote:' (pomak dodirne kugle = faul, min. 4)',safetyLog:'Sigurnosni udarac: ',
  closeQ:n=>`Zatvoriti stol ${n} i obrisati njegov rezultat?`,voice:'Glas',stopListen:'Zaustavi slušanje',listening:x=>`Slušam… reci "${x} 16"`,micDenied:'Mikrofon nije dopušten. Upiši bodove.',voiceFail:'Glas se nije pokrenuo. Dodirni ponovno.',
- vUndone:'poništeno',vNext:'sljedeći frame',vNoName:'Ništa nije dodano: ime nije prepoznato',vNoNameSay:(a,b,v)=>`ime nije prepoznato, ništa nije dodano. Reci "${a} ${v}" ili "${b} ${v}"`,vFoul:(a,b,v)=>`faul: ${a}, ${b} +${v}`,
+ vUndone:'poništeno',vNoUndo:'poništavanje glasom je isključeno, poništi u Logovima',vNext:'sljedeći frame',vNoName:'Ništa nije dodano: ime nije prepoznato',vNoNameSay:(a,b,v)=>`ime nije prepoznato, ništa nije dodano. Reci "${a} ${v}" ili "${b} ${v}"`,vFoul:(a,b,v)=>`faul: ${a}, ${b} +${v}`,
  vHeard:'Čuto: ',vNoPts:' (bodovi nisu prepoznati)',vNoPtsLog:'Ništa nije dodano: bodovi nisu prepoznati'},
 en:{title:'Nugget Snooker Scoreboard',pinLogin:'Admin login',pinSet:'Set admin PIN',pinEnter:'Enter the admin PIN.',pinFirst:'First time on this device: choose a PIN (at least 4 digits).',pinLen:'The PIN must be 4 to 12 digits.',pinWrong:'Wrong PIN.',
  confirm:'Confirm',cancel:'Cancel',adminConsole:'Admin console',ovHint:'Tap a row to enter points',logout:'Log out',thTable:'Table',thPlayers:'Players',thPoints:'Points',newTable:'+ New table',tables:'Tables',
@@ -478,19 +500,19 @@ en:{title:'Nugget Snooker Scoreboard',pinLogin:'Admin login',pinSet:'Set admin P
  pointsFor:'Points for',tapToSwitch:'tap a name to switch',endBreak:'End break ⇄',amountPh:'Points, e.g. 16',amountAria:'Points scored',add:'Add',
  ball1:'Red, 1 point',ball2:'Yellow, 2 points',ball3:'Green, 3 points',ball4:'Brown, 4 points',ball5:'Blue, 5 points',ball6:'Pink, 6 points',ball7:'Black, 7 points',
  foulLbl:'Foul:',pointsTo:'points to',foul4btn:'Foul 4',foul4:'Foul or miss, 4 points to the opponent',foul5:'Foul on the blue, 5 points to the opponent',foul6:'Foul on the pink, 6 points to the opponent',foul7:'Foul on the black, 7 points to the opponent',
- undoLast:'Undo last',nextFrame:'Next frame',tieQ:'The score is level. Who won the frame?',thisFrame:'This frame',
- flogEmpty:'Every point, foul and undo in this frame shows here, with what the voice heard.',framesPlayed:'Frames played',logEmpty:'No finished frames yet. Press Next frame at the end of each frame.',
+ undoLast:'Undo last',nextFrame:'Next frame',tieQ:'The score is level. Who won the frame?',thisFrame:'Table log',
+ flogEmpty:'Every entry, foul, frame end and undo on this table is listed here in order, with the time and what the voice heard. Nothing is deleted.',framesPlayed:'Frames played',logEmpty:'No finished frames yet. Press Next frame at the end of each frame.',
  settings:'Settings',match:'Match',newMatch:'New match',closeTable:'Close table',close:'Close',keep:'Keep',resetQ:'Clear all points, frames and player names?',clear:'Clear',
- voiceHint:'Tap 🎤 and say e.g. "Mark 15", "Mark red and black", "Mark foul 5", "Mark foul and miss", "Replace balls", "Play again", "Free ball", "Safety", "End break", "Touching ball", "Re-spotted black", "Stats", "Next frame" or "Undo"',
+ voiceHint:'Tap 🎤 and say e.g. "Mark 15", "Mark red and black", "Mark foul 5", "Mark foul and miss", "Replace balls", "Play again", "Free ball", "Safety", "End break", "Touching ball", "Re-spotted black", "Stats" or "Next frame"',
  player:n=>'Player '+n,table:n=>'Table '+n,noPlayers:'No players yet',redsOn:r=>'Reds on the table: '+r,onColour:c=>'On: '+c+' (colours)',onColourShort:c=>'On: '+c,cleared:'Table cleared',
  cn:['Yellow','Green','Brown','Blue','Pink','Black'],
  behind:(n,g,R)=>`${n} is ${g} behind, ${R} left on the table`,needAll:(n,R)=>`${n} needs all ${R} remaining to tie (re-spotted black)`,
  needSnk:(n,s,g,R)=>`${n} needs ${s} snooker${s>1?'s':''} (${g} behind, ${R} on the table)`,
  reds:r=>r+(r===1?' red':' reds'),left:R=>R+' left',free:'free',inPlay:n=>n+' in play',kTables:'Tables',kFrames:'Frames played',kFramesSub:'across all tables',kPoints:'Total points',kPointsSub:'all tables',kBest:'Highest break',kNone:'none yet',
  atTable:'At the table',level:'Level',leads:(n,d)=>`${n} leads by ${d}`,remain:R=>'Points remaining: '+R,foulTag:' (foul)',last:'Last: ',winner:'Winner: ',heardQ:h=>'Heard: "'+h+'"',
- bestBreak:(f,m)=>`Best break ${f} · match ${m}`,srcBall:'Ball',srcTyped:'Typed',srcVoice:'Voice',srcFoulBtn:'Foul button',srcUndo:'Undone',removed:'Removed: ',foulLog:'Foul: ',fmArm:'Foul and miss: off',fmOn:'Foul and miss: ON (for the next foul)',foulQ:(o,t)=>`Foul by ${o}. What does ${t} choose?`,fmQ:(o,t)=>`Foul and miss by ${o}. What does ${t} choose?`,plays:n=>`${n} plays`,again:n=>`${n} plays again`,replace:n=>`Replace balls – ${n} again`,logAgain:(t,o)=>`${t} asks ${o} to play again`,logReplace:o=>`Balls replaced, ${o} plays again`,fmTag:' (foul and miss)',miss2:n=>`Warning: ${n} has 2 misses in a row. A third miss forfeits the frame (if a full-ball hit was possible).`,miss3Q:(n,o)=>`${n}: third miss in a row. Award the frame to ${o}?`,miss3Yes:o=>`Frame to ${o}`,miss3No:'Continue frame',rsbBtn:'Re-spotted black',rsbOn:'Re-spotted black: whoever pots the black wins the frame, and a foul gives the frame to the opponent.',srcRsb:'Re-spotted black',rsbWin:n=>`${n} wins the frame on the re-spotted black`,srcMiss:'Miss',kmiss:'miss',ksafe:'safety',matchStats:'Match stats',stPots:'Balls potted',stPct:'Pot success',stFouls:'Fouls',stFm:'Foul and miss',stSaf:'Safeties',stB50:'Breaks 50–99',stC100:'Centuries (100+)',stShot:'Average shot time',stTable:'Time at the table',fTime:'Duration',kFouls:'Fouls',kFoulsSub:n=>`foul and miss: ${n}`,kBig:'Breaks 50+',kBigSub:n=>`centuries: ${n}`,kAvgF:'Average frame',kAvgFSub:t=>`longest ${t}`,kPct:'Pot success',kPctSub:'all players',ovPlayers:'Player stats',ovFrames:'Frames played (all tables)',cPl:'Player',cT:'Table',cFr:'Fr.',cPts:'Pts',cPot:'Pots',cPct:'Pot %',cF:'Fouls',cFm:'F&M',cSaf:'Saf.',cMax:'Max',cTime:'Time',cScore:'Score',cWin:'Winner',cDur:'Duration',ovNoFrames:'No frames played yet.',ovNote:'Showing the tables on this device.',vNotNow:'not possible right now',vRsbNo:'re-spotted black only when the score is level',openLogs:'Logs',openStats:'Stats',closeDlg:'Close',freeBall:v=>`Free ball +${v}`,fbNone:'Free ball',safety:'Safety ⇄',touch:'Touching ball',fbHint:'Free ball: after a foul, when the player is snookered. Worth the ball they are on.',srcFb:'Free ball',srcSafety:'Safety',srcTouch:'Touching ball',touchLog:'Touching ball: ',touchNote:' (moving the touching ball = foul, min. 4)',safetyLog:'Safety shot: ',
+ bestBreak:(f,m)=>`Best break ${f} · match ${m}`,srcBall:'Ball',srcTyped:'Typed',srcVoice:'Voice',srcFoulBtn:'Foul button',srcUndo:'Undone',removed:'Removed: ',srcFrame:'Frame end',frameEnd:(n,w,a,b)=>`Frame ${n} finished · winner ${w} (${a}:${b})`,frameBack:n=>`Frame ${n} reopened (frame end undone)`,ballBack:(n,v)=>`Ball removed from break: ${n} −${v}`,undoneAt:t=>`Undone at ${t}`,entered:t=>` (entered at ${t})`,undoWhat:x=>'Undo: '+x,nextUndo:'▶ next to undo',brkOpen:'Break in progress (not entered yet)',frameWord:'frame ',ballWord:' (ball)',foulLog:'Foul: ',fmArm:'Foul and miss: off',fmOn:'Foul and miss: ON (for the next foul)',foulQ:(o,t)=>`Foul by ${o}. What does ${t} choose?`,fmQ:(o,t)=>`Foul and miss by ${o}. What does ${t} choose?`,plays:n=>`${n} plays`,again:n=>`${n} plays again`,replace:n=>`Replace balls – ${n} again`,logAgain:(t,o)=>`${t} asks ${o} to play again`,logReplace:o=>`Balls replaced, ${o} plays again`,fmTag:' (foul and miss)',miss2:n=>`Warning: ${n} has 2 misses in a row. A third miss forfeits the frame (if a full-ball hit was possible).`,miss3Q:(n,o)=>`${n}: third miss in a row. Award the frame to ${o}?`,miss3Yes:o=>`Frame to ${o}`,miss3No:'Continue frame',rsbBtn:'Re-spotted black',rsbOn:'Re-spotted black: whoever pots the black wins the frame, and a foul gives the frame to the opponent.',srcRsb:'Re-spotted black',rsbWin:n=>`${n} wins the frame on the re-spotted black`,srcMiss:'Miss',kmiss:'miss',ksafe:'safety',matchStats:'Match stats',stPots:'Balls potted',stPct:'Pot success',stFouls:'Fouls',stFm:'Foul and miss',stSaf:'Safeties',stB50:'Breaks 50–99',stC100:'Centuries (100+)',stShot:'Average shot time',stTable:'Time at the table',fTime:'Duration',kFouls:'Fouls',kFoulsSub:n=>`foul and miss: ${n}`,kBig:'Breaks 50+',kBigSub:n=>`centuries: ${n}`,kAvgF:'Average frame',kAvgFSub:t=>`longest ${t}`,kPct:'Pot success',kPctSub:'all players',ovPlayers:'Player stats',ovFrames:'Frames played (all tables)',cPl:'Player',cT:'Table',cFr:'Fr.',cPts:'Pts',cPot:'Pots',cPct:'Pot %',cF:'Fouls',cFm:'F&M',cSaf:'Saf.',cMax:'Max',cTime:'Time',cScore:'Score',cWin:'Winner',cDur:'Duration',ovNoFrames:'No frames played yet.',ovNote:'Showing the tables on this device.',vNotNow:'not possible right now',vRsbNo:'re-spotted black only when the score is level',openLogs:'Logs',openStats:'Stats',closeDlg:'Close',freeBall:v=>`Free ball +${v}`,fbNone:'Free ball',safety:'Safety ⇄',touch:'Touching ball',fbHint:'Free ball: after a foul, when the player is snookered. Worth the ball they are on.',srcFb:'Free ball',srcSafety:'Safety',srcTouch:'Touching ball',touchLog:'Touching ball: ',touchNote:' (moving the touching ball = foul, min. 4)',safetyLog:'Safety shot: ',
  closeQ:n=>`Close table ${n} and delete its score?`,voice:'Voice',stopListen:'Stop listening',listening:x=>`Listening… say "${x} 16"`,micDenied:'Microphone not allowed. Type the points.',voiceFail:'Voice did not start. Tap again.',
- vUndone:'undone',vNext:'next frame',vNoName:'Nothing added: name not recognised',vNoNameSay:(a,b,v)=>`name not recognised, nothing added. Say "${a} ${v}" or "${b} ${v}"`,vFoul:(a,b,v)=>`foul: ${a}, ${b} +${v}`,
+ vUndone:'undone',vNoUndo:'voice undo is off, undo in Logs',vNext:'next frame',vNoName:'Nothing added: name not recognised',vNoNameSay:(a,b,v)=>`name not recognised, nothing added. Say "${a} ${v}" or "${b} ${v}"`,vFoul:(a,b,v)=>`foul: ${a}, ${b} +${v}`,
  vHeard:'Heard: ',vNoPts:' (points not recognised)',vNoPtsLog:'Nothing added: points not recognised'},
 nl:{title:'Nugget Snooker Scorebord',pinLogin:'Admin-login',pinSet:'Admin-pincode instellen',pinEnter:'Voer de admin-pincode in.',pinFirst:'Eerste keer op dit apparaat: kies een pincode (minstens 4 cijfers).',pinLen:'De pincode moet 4 tot 12 cijfers hebben.',pinWrong:'Verkeerde pincode.',
  confirm:'Bevestigen',cancel:'Annuleren',adminConsole:'Admin-console',ovHint:'Tik op een rij om punten in te voeren',logout:'Uitloggen',thTable:'Tafel',thPlayers:'Spelers',thPoints:'Punten',newTable:'+ Nieuwe tafel',tables:'Tafels',
@@ -498,23 +520,23 @@ nl:{title:'Nugget Snooker Scorebord',pinLogin:'Admin-login',pinSet:'Admin-pincod
  pointsFor:'Punten voor',tapToSwitch:'tik op een naam om te wisselen',endBreak:'Einde break ⇄',amountPh:'Punten, bijv. 16',amountAria:'Gescoorde punten',add:'Toevoegen',
  ball1:'Rood, 1 punt',ball2:'Geel, 2 punten',ball3:'Groen, 3 punten',ball4:'Bruin, 4 punten',ball5:'Blauw, 5 punten',ball6:'Roze, 6 punten',ball7:'Zwart, 7 punten',
  foulLbl:'Fout:',pointsTo:'punten voor',foul4btn:'Fout 4',foul4:'Fout of misser, 4 punten voor de tegenstander',foul5:'Fout op blauw, 5 punten voor de tegenstander',foul6:'Fout op roze, 6 punten voor de tegenstander',foul7:'Fout op zwart, 7 punten voor de tegenstander',
- undoLast:'Laatste ongedaan maken',nextFrame:'Volgend frame',tieQ:'De stand is gelijk. Wie heeft het frame gewonnen?',thisFrame:'Dit frame',
- flogEmpty:'Elk punt, elke fout en elke correctie in dit frame staat hier, met wat de spraak hoorde.',framesPlayed:'Gespeelde frames',logEmpty:'Nog geen afgeronde frames. Druk aan het eind van elk frame op Volgend frame.',
+ undoLast:'Laatste ongedaan maken',nextFrame:'Volgend frame',tieQ:'De stand is gelijk. Wie heeft het frame gewonnen?',thisFrame:'Tafellog',
+ flogEmpty:'Hier staat op volgorde elke invoer, fout, frame-einde en correctie op deze tafel, met de tijd en wat de spraak hoorde. Er wordt niets gewist.',framesPlayed:'Gespeelde frames',logEmpty:'Nog geen afgeronde frames. Druk aan het eind van elk frame op Volgend frame.',
  settings:'Instellingen',match:'Wedstrijd',newMatch:'Nieuwe wedstrijd',closeTable:'Tafel sluiten',close:'Sluiten',keep:'Behouden',resetQ:'Alle punten, frames en spelersnamen wissen?',clear:'Wissen',
- voiceHint:'Tik op 🎤 en zeg bijv. "Mark 15", "Mark rood en zwart", "Mark fout 5", "Mark fout en mis", "Ballen terugleggen", "Opnieuw spelen", "Vrije bal", "Safety", "Einde break", "Rakende bal", "Zwart opnieuw", "Statistieken", "Volgend frame" of "Ongedaan"',
+ voiceHint:'Tik op 🎤 en zeg bijv. "Mark 15", "Mark rood en zwart", "Mark fout 5", "Mark fout en mis", "Ballen terugleggen", "Opnieuw spelen", "Vrije bal", "Safety", "Einde break", "Rakende bal", "Zwart opnieuw", "Statistieken" of "Volgend frame"',
  player:n=>'Speler '+n,table:n=>'Tafel '+n,noPlayers:'Nog geen spelers',redsOn:r=>'Rode ballen op tafel: '+r,onColour:c=>'Aan de beurt: '+c+' (kleuren)',onColourShort:c=>'Aan de beurt: '+c,cleared:'Tafel leeg',
  cn:['Geel','Groen','Bruin','Blauw','Roze','Zwart'],
  behind:(n,g,R)=>`${n} staat ${g} achter, nog ${R} op tafel`,needAll:(n,R)=>`${n} heeft alle ${R} resterende punten nodig voor gelijkspel (zwart opnieuw)`,
  needSnk:(n,s,g,R)=>`${n} heeft ${s} snooker${s>1?'s':''} nodig (${g} achter, ${R} op tafel)`,
  reds:r=>r+(r===1?' rode':' rode'),left:R=>'nog '+R,free:'vrij',inPlay:n=>n+' in spel',kTables:'Tafels',kFrames:'Gespeelde frames',kFramesSub:'over alle tafels',kPoints:'Totaal punten',kPointsSub:'alle tafels',kBest:'Hoogste break',kNone:'nog geen',
  atTable:'Aan tafel',level:'Gelijk',leads:(n,d)=>`${n} staat ${d} voor`,remain:R=>'Resterende punten: '+R,foulTag:' (fout)',last:'Laatste: ',winner:'Winnaar: ',heardQ:h=>'Gehoord: "'+h+'"',
- bestBreak:(f,m)=>`Beste break ${f} · wedstrijd ${m}`,srcBall:'Bal',srcTyped:'Getypt',srcVoice:'Spraak',srcFoulBtn:'Fout-knop',srcUndo:'Ongedaan',removed:'Verwijderd: ',foulLog:'Fout: ',fmArm:'Fout en mis: uit',fmOn:'Fout en mis: AAN (voor de volgende fout)',foulQ:(o,t)=>`Fout van ${o}. Wat kiest ${t}?`,fmQ:(o,t)=>`Fout en mis van ${o}. Wat kiest ${t}?`,plays:n=>`${n} speelt`,again:n=>`${n} speelt opnieuw`,replace:n=>`Ballen terug – ${n} opnieuw`,logAgain:(t,o)=>`${t} laat ${o} opnieuw spelen`,logReplace:o=>`Ballen teruggelegd, ${o} speelt opnieuw`,fmTag:' (fout en mis)',miss2:n=>`Let op: ${n} heeft 2 missers op rij. Een derde misser kost het frame (als een volle raak mogelijk was).`,miss3Q:(n,o)=>`${n}: derde misser op rij. Frame toekennen aan ${o}?`,miss3Yes:o=>`Frame voor ${o}`,miss3No:'Frame doorgaan',rsbBtn:'Zwart opnieuw',rsbOn:'Zwart opnieuw: wie de zwarte pot wint het frame, en een fout geeft het frame aan de tegenstander.',srcRsb:'Zwart opnieuw',rsbWin:n=>`${n} wint het frame op de opnieuw geplaatste zwarte`,srcMiss:'Misser',kmiss:'misser',ksafe:'safety',matchStats:'Wedstrijdstatistieken',stPots:'Gepotte ballen',stPct:'Potsucces',stFouls:'Fouten',stFm:'Fout en mis',stSaf:'Safety’s',stB50:'Breaks 50–99',stC100:'Centuries (100+)',stShot:'Gemiddelde stoottijd',stTable:'Tijd aan tafel',fTime:'Duur',kFouls:'Fouten',kFoulsSub:n=>`waarvan fout en mis: ${n}`,kBig:'Breaks 50+',kBigSub:n=>`centuries: ${n}`,kAvgF:'Gemiddeld frame',kAvgFSub:t=>`langste ${t}`,kPct:'Potsucces',kPctSub:'alle spelers',ovPlayers:'Spelersstatistieken',ovFrames:'Gespeelde frames (alle tafels)',cPl:'Speler',cT:'Tafel',cFr:'Fr.',cPts:'Ptn',cPot:'Pots',cPct:'Pot %',cF:'Fout',cFm:'F&M',cSaf:'Saf.',cMax:'Max',cTime:'Tijd',cScore:'Stand',cWin:'Winnaar',cDur:'Duur',ovNoFrames:'Nog geen gespeelde frames.',ovNote:'Tafels op dit apparaat.',vNotNow:'nu niet mogelijk',vRsbNo:'zwart opnieuw alleen bij gelijke stand',openLogs:'Logboek',openStats:'Statistieken',closeDlg:'Sluiten',freeBall:v=>`Vrije bal +${v}`,fbNone:'Vrije bal',safety:'Safety ⇄',touch:'Rakende bal',fbHint:'Vrije bal: na een fout, als de speler gesnookerd is. Telt als de bal die aan de beurt is.',srcFb:'Vrije bal',srcSafety:'Safety',srcTouch:'Rakende bal',touchLog:'Rakende bal: ',touchNote:' (rakende bal bewegen = fout, min. 4)',safetyLog:'Safety: ',
+ bestBreak:(f,m)=>`Beste break ${f} · wedstrijd ${m}`,srcBall:'Bal',srcTyped:'Getypt',srcVoice:'Spraak',srcFoulBtn:'Fout-knop',srcUndo:'Ongedaan',removed:'Verwijderd: ',srcFrame:'Einde frame',frameEnd:(n,w,a,b)=>`Frame ${n} afgerond · winnaar ${w} (${a}:${b})`,frameBack:n=>`Frame ${n} heropend (einde frame ongedaan)`,ballBack:(n,v)=>`Bal uit break verwijderd: ${n} −${v}`,undoneAt:t=>`Ongedaan om ${t}`,entered:t=>` (ingevoerd om ${t})`,undoWhat:x=>'Ongedaan: '+x,nextUndo:'▶ volgende om ongedaan te maken',brkOpen:'Break bezig (nog niet ingevoerd)',frameWord:'frame ',ballWord:' (bal)',foulLog:'Fout: ',fmArm:'Fout en mis: uit',fmOn:'Fout en mis: AAN (voor de volgende fout)',foulQ:(o,t)=>`Fout van ${o}. Wat kiest ${t}?`,fmQ:(o,t)=>`Fout en mis van ${o}. Wat kiest ${t}?`,plays:n=>`${n} speelt`,again:n=>`${n} speelt opnieuw`,replace:n=>`Ballen terug – ${n} opnieuw`,logAgain:(t,o)=>`${t} laat ${o} opnieuw spelen`,logReplace:o=>`Ballen teruggelegd, ${o} speelt opnieuw`,fmTag:' (fout en mis)',miss2:n=>`Let op: ${n} heeft 2 missers op rij. Een derde misser kost het frame (als een volle raak mogelijk was).`,miss3Q:(n,o)=>`${n}: derde misser op rij. Frame toekennen aan ${o}?`,miss3Yes:o=>`Frame voor ${o}`,miss3No:'Frame doorgaan',rsbBtn:'Zwart opnieuw',rsbOn:'Zwart opnieuw: wie de zwarte pot wint het frame, en een fout geeft het frame aan de tegenstander.',srcRsb:'Zwart opnieuw',rsbWin:n=>`${n} wint het frame op de opnieuw geplaatste zwarte`,srcMiss:'Misser',kmiss:'misser',ksafe:'safety',matchStats:'Wedstrijdstatistieken',stPots:'Gepotte ballen',stPct:'Potsucces',stFouls:'Fouten',stFm:'Fout en mis',stSaf:'Safety’s',stB50:'Breaks 50–99',stC100:'Centuries (100+)',stShot:'Gemiddelde stoottijd',stTable:'Tijd aan tafel',fTime:'Duur',kFouls:'Fouten',kFoulsSub:n=>`waarvan fout en mis: ${n}`,kBig:'Breaks 50+',kBigSub:n=>`centuries: ${n}`,kAvgF:'Gemiddeld frame',kAvgFSub:t=>`langste ${t}`,kPct:'Potsucces',kPctSub:'alle spelers',ovPlayers:'Spelersstatistieken',ovFrames:'Gespeelde frames (alle tafels)',cPl:'Speler',cT:'Tafel',cFr:'Fr.',cPts:'Ptn',cPot:'Pots',cPct:'Pot %',cF:'Fout',cFm:'F&M',cSaf:'Saf.',cMax:'Max',cTime:'Tijd',cScore:'Stand',cWin:'Winnaar',cDur:'Duur',ovNoFrames:'Nog geen gespeelde frames.',ovNote:'Tafels op dit apparaat.',vNotNow:'nu niet mogelijk',vRsbNo:'zwart opnieuw alleen bij gelijke stand',openLogs:'Logboek',openStats:'Statistieken',closeDlg:'Sluiten',freeBall:v=>`Vrije bal +${v}`,fbNone:'Vrije bal',safety:'Safety ⇄',touch:'Rakende bal',fbHint:'Vrije bal: na een fout, als de speler gesnookerd is. Telt als de bal die aan de beurt is.',srcFb:'Vrije bal',srcSafety:'Safety',srcTouch:'Rakende bal',touchLog:'Rakende bal: ',touchNote:' (rakende bal bewegen = fout, min. 4)',safetyLog:'Safety: ',
  closeQ:n=>`Tafel ${n} sluiten en de stand verwijderen?`,voice:'Spraak',stopListen:'Stop met luisteren',listening:x=>`Luistert… zeg "${x} 16"`,micDenied:'Microfoon niet toegestaan. Typ de punten.',voiceFail:'Spraak is niet gestart. Tik opnieuw.',
- vUndone:'ongedaan gemaakt',vNext:'volgend frame',vNoName:'Niets toegevoegd: naam niet herkend',vNoNameSay:(a,b,v)=>`naam niet herkend, niets toegevoegd. Zeg "${a} ${v}" of "${b} ${v}"`,vFoul:(a,b,v)=>`fout: ${a}, ${b} +${v}`,
+ vUndone:'ongedaan gemaakt',vNoUndo:'ongedaan maken met spraak staat uit, gebruik het logboek',vNext:'volgend frame',vNoName:'Niets toegevoegd: naam niet herkend',vNoNameSay:(a,b,v)=>`naam niet herkend, niets toegevoegd. Zeg "${a} ${v}" of "${b} ${v}"`,vFoul:(a,b,v)=>`fout: ${a}, ${b} +${v}`,
  vHeard:'Gehoord: ',vNoPts:' (punten niet herkend)',vNoPtsLog:'Niets toegevoegd: punten niet herkend'}
 };
 const tx=(k,...a)=>{const v=L[LANG][k]??L.hr[k];return typeof v==='function'?v(...a):v;};
-const srcLabel=v=>{for(const k of ['srcBall','srcTyped','srcVoice','srcFoulBtn','srcUndo','srcFb','srcSafety','srcTouch','srcMiss','srcRsb'])if(v===L.hr[k]||v===L.en[k]||v===L.nl[k])return tx(k);return v;};
+const srcLabel=v=>{for(const k of ['srcBall','srcTyped','srcVoice','srcFoulBtn','srcUndo','srcFrame','srcFb','srcSafety','srcTouch','srcMiss','srcRsb'])if(v===L.hr[k]||v===L.en[k]||v===L.nl[k])return tx(k);return v;};
 const isDefName=(n,i)=>n==='Igrač '+(i+1)||n==='Player '+(i+1)||n==='Speler '+(i+1);
 function applyLang(){
   document.documentElement.lang=LANG;
@@ -754,18 +776,29 @@ function render(){
   });
   $('logEmpty').hidden=st.frames.length>0;
   const fl=$('flog');fl.innerHTML='';const fe=Array.isArray(st.flog)?st.flog:[];
+  const tgt=undoTargetId();
+  if(tgt==='brk'){const li=document.createElement('li');li.className='nextundo';li.innerHTML='<span class="tm"></span><span class="what"><span class="src"></span><span class="txt"></span><span class="nu"></span></span><span class="sc"></span>';
+    li.querySelector('.tm').textContent=hhmm(Date.now());li.querySelector('.src').textContent=tx('brkOpen');li.querySelector('.txt').textContent=st.names[st.brk.p]+' break '+sumSteps(st.brk);
+    const g=document.createElement('span');g.className='lg-balls';miniBalls(g,st.brk.steps.map(x=>x.v));li.querySelector('.what').insertBefore(g,li.querySelector('.nu'));
+    li.querySelector('.nu').textContent=tx('nextUndo');li.querySelector('.sc').textContent=st.scores[0]+' – '+st.scores[1];fl.appendChild(li);}
   for(const e of fe.slice().reverse()){
     const li=document.createElement('li');
+    if(e.undone)li.classList.add('undone');if(e.kind==='undo')li.classList.add('isundo');if(e.kind==='fend')li.classList.add('fend');
     li.innerHTML='<span class="tm"></span><span class="what"><span class="src"></span><span class="txt"></span><span class="said"></span></span><span class="sc"></span>';
-    const d=new Date(e.t);li.querySelector('.tm').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    li.querySelector('.tm').textContent=hhmm(e.t);
     const sr=li.querySelector('.src');sr.textContent=srcLabel(e.src);sr.classList.toggle('miss',e.miss);
     li.querySelector('.txt').textContent=e.text;
     if(e.balls){const g=document.createElement('span');g.className='lg-balls';miniBalls(g,e.balls);li.querySelector('.what').appendChild(g);}
     const sd=li.querySelector('.said');if(e.heard)sd.textContent=tx('heardQ',e.heard);else sd.remove();
     li.querySelector('.sc').textContent=e.score[0]+' – '+e.score[1];
+    if(tgt&&e.id===tgt){li.classList.add('nextundo');const nu=document.createElement('span');nu.className='nu';nu.textContent=tx('nextUndo');li.querySelector('.what').appendChild(nu);}
+    if(e.undone){const u=document.createElement('span');u.className='ud';u.textContent=tx('undoneAt',hhmm(e.undone));li.querySelector('.what').appendChild(u);}
+    if(e.f&&!e.kind){const s2=li.querySelector('.src');s2.textContent='F'+e.f+' · '+s2.textContent;}
     fl.appendChild(li);
   }
   $('flogEmpty').hidden=fe.length>0;
+  const up=undoPreview();$('undo').textContent=up?tx('undoWhat',up):tx('undoLast');$('undo').disabled=!up;
+  $('logUndo').textContent=$('undo').textContent;$('logUndo').disabled=!up;
   const bk=st.brk&&st.brk.steps.length?st.brk:null;
   $('breakBar').hidden=!bk;
   if(bk){$('bkName').textContent=st.names[bk.p];$('bkTotal').textContent=sumSteps(bk);miniBalls($('bkBalls'),bk.steps.map(x=>x.v));}
@@ -784,9 +817,29 @@ function renderStats(){
   const tb=$('msRows');tb.innerHTML='';
   for(const [k,fn] of rows){const tr=document.createElement('tr');tr.innerHTML='<td></td><td class="n"></td><td class="n"></td>';tr.children[0].textContent=tx(k);tr.children[1].textContent=fn(0);tr.children[2].textContent=fn(1);tb.appendChild(tr);}
 }
-function logIt(src,text,heard,miss,balls){
+function logIt(src,text,heard,miss,balls,kind){
   if(!Array.isArray(st.flog)) st.flog=[];
-  st.flog.push({t:Date.now(),src,text,heard:heard||'',miss:!!miss,score:[...st.scores],balls:balls||null});
+  st.lseq=(st.lseq||0)+1;
+  const e={id:st.lseq,t:Date.now(),f:st.frames.length+1,src,text,heard:heard||'',miss:!!miss,score:[...st.scores],balls:balls||null};
+  if(kind) e.kind=kind;
+  st.flog.push(e);
+  return e.id;
+}
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+const logById=id=>id&&Array.isArray(st.flog)?st.flog.find(x=>x.id===id):null;
+function undoTargetId(){
+  if(st.brk&&st.brk.steps.length) return 'brk';
+  const e=st.entries[st.entries.length-1];
+  if(e) return e.lid||null;
+  if(st.frames.length&&st.scores[0]===0&&st.scores[1]===0) return st.frames[st.frames.length-1].lid||null;
+  return null;
+}
+function undoPreview(){
+  if(st.brk&&st.brk.steps.length) return st.names[st.brk.p]+' +'+st.brk.steps[st.brk.steps.length-1].v+tx('ballWord');
+  const e=st.entries[st.entries.length-1];
+  if(e) return (e.foul?tx('foulLog'):'')+st.names[e.p]+' '+(e.kind?tx('k'+e.kind):'+'+e.v);
+  if(st.frames.length&&st.scores[0]===0&&st.scores[1]===0) return tx('frameWord')+st.frames.length;
+  return '';
 }
 /* ---- Break: tapped balls build one break until it is ended ---- */
 const sumSteps=b=>b.steps.reduce((a,x)=>a+x.v,0);
@@ -825,7 +878,7 @@ function endBreakAs(kind){
   const p=st.brk?st.brk.p:st.active;
   commitBreak();st.pend=null;
   st.entries.push({p,v:0,kind,prev:st.pos});
-  logIt(tx(kind==='safe'?'srcSafety':'srcMiss'),kind==='safe'?tx('safetyLog')+st.names[p]:`${st.names[p]} – ${tx('kmiss')}`);
+  st.entries[st.entries.length-1].lid=logIt(tx(kind==='safe'?'srcSafety':'srcMiss'),kind==='safe'?tx('safetyLog')+st.names[p]:`${st.names[p]} – ${tx('kmiss')}`);
   st.active=1-p;render();
 }
 const fbVal=()=>st.pos<15?1:(st.pos<MAXPOS?COLS[st.pos-15]:0);
@@ -844,7 +897,7 @@ function commitBreak(){
   if(!b||!b.steps.length) return;
   const v=sumSteps(b),balls=b.steps.map(x=>x.v);
   st.entries.push({p:b.p,v,prev:b.steps[0].prev,brk:balls});
-  logIt('Break',`${st.names[b.p]} break ${v}`,'',false,balls);
+  st.entries[st.entries.length-1].lid=logIt('Break',`${st.names[b.p]} break ${v}`,'',false,balls);
 }
 function bestBreaks(){
   const fb=[0,0];
@@ -867,7 +920,7 @@ function add(v,isBall,meta){
   }
   st.scores[st.active]+=v;
   st.entries.push({p:st.active,v,prev});
-  logIt(meta?.src||(isBall?tx('srcBall'):tx('srcTyped')),`${st.names[st.active]} +${v}`,meta?.heard);
+  st.entries[st.entries.length-1].lid=logIt(meta?.src||(isBall?tx('srcBall'):tx('srcTyped')),`${st.names[st.active]} +${v}`,meta?.heard);
   render();
 }
 /* Foul by `by`: opponent gets max(4, ball value), capped at 7; opponent goes to the table */
@@ -879,7 +932,7 @@ function foul(v,by=st.active,meta){
   st.scores[to]+=v;
   st.entries.push({p:to,v,prev:st.pos,foul:true,fm});
   if(!fm)st.active=to; /* after foul and miss the opponent chooses first; turn changes only on his choice */
-  logIt(meta?.src||tx('srcFoulBtn'),`${tx('foulLog')}${st.names[by]} → ${st.names[to]} +${v}${fm?tx('fmTag'):''}`,meta?.heard,fm);
+  st.entries[st.entries.length-1].lid=logIt(meta?.src||tx('srcFoulBtn'),`${tx('foulLog')}${st.names[by]} → ${st.names[to]} +${v}${fm?tx('fmTag'):''}`,meta?.heard,fm);
   if(st.rsb){logIt(tx('srcRsb'),tx('rsbWin',st.names[to]));endFrame(to);return {to,v};}
   st.pend={by,fm};
   const mr=missRun();if(fm&&mr.n>=3)st.m3=true;
@@ -889,8 +942,10 @@ function foul(v,by=st.active,meta){
 function endFrame(winner){
   if(st.brk) commitBreak();
   tick();
-  st.frames.push({scores:[...st.scores],winner,best:bestBreaks().fb,dur:now()-st.fStart,tt:[...st.tt],st:fStats(st.entries,null)});
-  st.scores=[0,0];st.entries=[];st.pos=0;st.flog=[];st.brk=null;
+  const fr={scores:[...st.scores],winner,best:bestBreaks().fb,dur:now()-st.fStart,tt:[...st.tt],st:fStats(st.entries,null),entries:st.entries,pos:st.pos,fStart:st.fStart};
+  fr.lid=logIt(tx('srcFrame'),tx('frameEnd',st.frames.length+1,st.names[winner],st.scores[0],st.scores[1]),'',false,null,'fend');
+  st.frames.push(fr);
+  st.scores=[0,0];st.entries=[];st.pos=0;st.brk=null;
   st.fStart=now();st.tt=[0,0];st.pend=null;st.rsb=false;st.m3=false;st.fmArm=false;$('rsbBox').hidden=true;
   $('tieBox').hidden=true;
   render();
@@ -917,7 +972,8 @@ function start(seed){
   $('rsbBtn').onclick=()=>{st.rsb=true;$('tieBox').hidden=true;render();};
   $('rsbCancel').onclick=()=>{st.rsb=false;render();};
   const openD=id=>{const d=$(id);try{d.showModal();}catch(e){d.setAttribute('open','');}};
-  $('openLogs').onclick=()=>openD('dlgLogs');$('openStats').onclick=()=>{renderStats();openD('dlgStats');};
+  $('openLogs').onclick=()=>openD('dlgLogs');
+  $('logUndo').onclick=()=>{$('undo').click();try{$('dlgLogs').scrollTop=0;}catch(e){}};$('openStats').onclick=()=>{renderStats();openD('dlgStats');};
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
   document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
   const mbUpd=()=>{const r=document.querySelector('.players').getBoundingClientRect();$('miniBar').classList.toggle('show',r.height>0&&r.bottom<0&&!ovIsOpen());};window.addEventListener('scroll',mbUpd,{passive:true});window.addEventListener('resize',mbUpd);setInterval(mbUpd,500);
@@ -932,10 +988,16 @@ function start(seed){
   $('tblMinus').onclick=()=>{if(st.pos<MAXPOS){st.pos++;render();}};
   $('tblPlus').onclick=()=>{if(st.pos>0){st.pos--;render();}};
   $('undo').onclick=()=>{
-    if(st.brk&&st.brk.steps.length){const x=st.brk.steps.pop();st.scores[st.brk.p]-=x.v;st.pos=x.prev;if(!st.brk.steps.length)st.brk=null;render();return;}
+    const tNow=Date.now();
+    if(st.brk&&st.brk.steps.length){const p=st.brk.p,x=st.brk.steps.pop();st.scores[p]-=x.v;st.pos=x.prev;if(!st.brk.steps.length)st.brk=null;logIt(tx('srcUndo'),tx('ballBack',st.names[p],x.v),'',false,[x.v],'undo');render();return;}
     const e=st.entries.pop();
-    if(e){st.scores[e.p]-=e.v;if(typeof e.prev==='number')st.pos=e.prev;st.pend=null;st.m3=false;if(e.kind)st.active=e.p;else if(e.foul)st.active=1-e.p;logIt(tx('srcUndo'),`${tx('removed')}${st.names[e.p]} ${e.kind?tx('k'+e.kind):'+'+e.v}`);render();}
-    else if(st.frames.length&&st.scores[0]===0&&st.scores[1]===0){const f=st.frames.pop();st.scores=f.scores;render();}
+    if(e){st.scores[e.p]-=e.v;if(typeof e.prev==='number')st.pos=e.prev;st.pend=null;st.m3=false;if(e.kind)st.active=e.p;else if(e.foul)st.active=1-e.p;
+      const orig=logById(e.lid);if(orig)orig.undone=tNow;
+      logIt(tx('srcUndo'),`${tx('removed')}${e.foul?tx('foulLog'):''}${st.names[e.p]} ${e.kind?tx('k'+e.kind):'+'+e.v}${orig?tx('entered',hhmm(orig.t)):''}`,'',false,e.brk||null,'undo');render();}
+    else if(st.frames.length&&st.scores[0]===0&&st.scores[1]===0){const n=st.frames.length,f=st.frames.pop();st.scores=f.scores;
+      if(Array.isArray(f.entries))st.entries=f.entries;if(typeof f.pos==='number')st.pos=f.pos;if(f.fStart)st.fStart=f.fStart;if(f.tt)st.tt=f.tt.map((x,i)=>x+((st.tt||[0,0])[i]||0));
+      const orig=logById(f.lid);if(orig)orig.undone=tNow;
+      logIt(tx('srcUndo'),tx('frameBack',n),'',false,null,'undo');render();}
   };
   $('next').onclick=()=>{
     if(st.scores[0]===st.scores[1]){$('tieBox').hidden=false;return;}
@@ -1008,7 +1070,7 @@ function parseAll(text){
   if(/\b(logovi|logove|log|logs|zapisnik|logboek)\b/.test(t)) return one('logs');
   if(/\b(zatvori|close|sluit|sluiten)\b/.test(t)&&document.querySelector('dialog[open]')) return one('closedlg');
   const fmSaid=/\b(faula|faulirao|faulira|prekrsaj|foul|fouled|fowl|faul|fault|fall|fout|overtreding)\b/.test(t)&&/\b(promasaj|promasio|miss|missed|mis|misser|gemist)\b/.test(t);
-  if(/\bundo\b|\bponisti\b|\bvrati\b|\bongedaan\b|\bherstel\b/.test(t)) return {cmds:[{kind:'undo'}],rest:''};
+  if(/\bundo\b|\bponisti\b|\bvrati\b|\bongedaan\b|\bherstel\b/.test(t)) return {cmds:[{kind:'noundo'}],rest:''};
   if(/\b(next|new|end) frame\b|\b(volgend|volgende|nieuw|nieuwe|einde) frame\b|\b(sljedeci|sljedeca|novi|nova|iduci|iduca|kraj) (frame|frejm|okvir|partija|partiju|partije)\b/.test(t)) return {cmds:[{kind:'next'}],rest:''};
   const toks=t.split(/\s+/).filter(Boolean);
   // tokens -> items
@@ -1056,8 +1118,30 @@ function parseAll(text){
   return {cmds,rest};
 }
 let dict=null;
+/* Standalone: voice through the browser's own speech recognition */
+function webSpeech(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR) return null;
+  let rec=null,on=false,want=false;const h={p:[],f:[],s:[]};
+  const emit=(k,v)=>h[k].forEach(fn=>fn(v));
+  function make(){
+    rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang=(LANG==='en'?'en-GB':LANG==='nl'?'nl-NL':'hr-HR');
+    rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)emit('f',{text:' '+r[0].transcript.trim()});else interim+=r[0].transcript;}emit('p',{text:interim});};
+    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;on=false;emit('s',{state:'idle',reason:'not_granted'});}};
+    rec.onend=()=>{if(want){try{rec.start();return;}catch(_){}}if(on){on=false;emit('s',{state:'idle',reason:'stopped'});}};
+  }
+  return {
+    start(){return new Promise((res,rej)=>{if(on){res();return;}want=true;make();emit('s',{state:'starting'});
+      rec.onstart=()=>{on=true;emit('s',{state:'listening'});res();};
+      const oe=rec.onerror;rec.onerror=e=>{oe(e);if(!on)rej({code:e.error==='not-allowed'?'not_granted':'upstream_error'});};
+      try{rec.start();}catch(err){rej({code:'upstream_error'});}});},
+    stop(){want=false;if(rec)try{rec.stop();}catch(_){}return Promise.resolve();},
+    active:()=>on,
+    onPartial:fn=>{h.p.push(fn);return()=>{};},onFinal:fn=>{h.f.push(fn);return()=>{};},onState:fn=>{h.s.push(fn);return()=>{};}
+  };
+}
 async function setupVoice(){
-  const d=await window.claude?.use?.('dictation');
+  const d=webSpeech();
   if(!d) return;
   dict=d;
   $('voiceRow').hidden=false;
@@ -1089,7 +1173,7 @@ async function setupVoice(){
         if(who===0||who===1){const k=who===st.pend.by?'fbAgain':'fbOpp';done.push($(k).textContent);$(k).click();}
         else{done.push($('foulQ').textContent);continue;}
       }
-      if(c.kind==='undo'){$('undo').click();done.push(tx('vUndone'));}
+      if(c.kind==='noundo'){done.push(tx('vNoUndo'));}
       else if(c.kind==='next'){$('next').click();done.push(tx('vNext'));}
       else if(c.kind==='noname'){logIt(tx('srcVoice'),tx('vNoName'),heardNow,true);render();done.push(tx('vNoNameSay',st.names[0],st.names[1],c.v||16));}
       else if(['replace','again','opp','rsb','m3yes','m3no','freeball','safe','touch','endbreak','stats','logs','closedlg'].includes(c.kind)){
@@ -1123,4 +1207,5 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 
 </script>
 
-</body></html>
+</body>
+</html>
